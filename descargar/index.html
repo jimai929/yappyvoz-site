@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Descargar YappyVoz</title>
-  <meta name="description" content="Descarga e instalación de YappyVoz para Android y Windows, paso a paso.">
+  <title>Descargar Ya Pagó</title>
+  <meta name="description" content="Descarga e instalación de Ya Pagó para Android, paso a paso.">
   <link rel="alternate" hreflang="es" href="https://voz.gestorpro.us/descargar/">
   <link rel="alternate" hreflang="zh" href="https://voz.gestorpro.us/descargar/zh/">
   <link rel="alternate" hreflang="en" href="https://voz.gestorpro.us/descargar/en/">
@@ -32,6 +32,8 @@
     .ss .fila { text-align: right; margin-top: 18px; }
     .ss span { display: inline-block; border: 2px solid #fff; padding: 4px 12px; margin-left: 6px; }
     .ss .marca { outline: 3px solid #ffd54a; outline-offset: 3px; }
+    .beta { display: inline-block; background: #fff4e5; color: #7a4b00; border: 1px solid #e6a23c; border-radius: 14px; padding: 2px 12px; font-weight: 700; font-size: 0.95rem; margin: 0 0 12px; }
+    .pronto { display: inline-block; background: #eee; color: #555; font-weight: 700; padding: 10px 22px; border-radius: 24px; margin: 8px 0; }
     .aviso { background: #fff4e5; border-left: 4px solid #e6a23c; padding: 12px 16px; border-radius: 4px; margin: 32px 0 0; }
     footer { margin-top: 48px; color: #666; font-size: 0.9rem; border-top: 1px solid #ddd; padding-top: 16px; }
     a { color: #0b57d0; }
@@ -40,16 +42,17 @@
 <body>
 <main>
   <p class="idiomas"><strong>Español</strong> · <a href="https://voz.gestorpro.us/descargar/zh/" lang="zh" hreflang="zh">中文</a> · <a href="https://voz.gestorpro.us/descargar/en/" lang="en" hreflang="en">English</a></p>
-  <h1>Descargar YappyVoz</h1>
-  <p class="sub">Instálelo usted mismo en unos minutos. Al abrirlo, una guía le lleva paso a paso.</p>
+  <h1>Descargar Ya Pagó</h1>
+  <p class="beta">Versión de prueba 0.2.0-beta</p>
+  <p class="sub">Ya Pagó dice en voz alta los pagos que le llegan por Yappy. Instálelo usted mismo en unos minutos: al abrirlo, una guía le lleva paso a paso.</p>
 
   <h2 id="android">Android (teléfono)</h2>
-  <a class="boton" href="https://github.com/jimai929/yappyvoz-site/releases/download/v2026.11.16/YappyVoz-Android-0.1.0.apk">Descargar para Android</a>
-  <p class="datos">Versión 0.1.0 · Tamaño 3.3 MB<br>SHA-256: <code>5b09843d99343835ac7737dfd2d39f3f3c8510a74d9dbd94813ce0658567077f</code></p>
+  <a class="boton" href="https://github.com/jimai929/yappyvoz-site/releases/download/v2026.12.02-beta/YaPago-Android-0.2.0-beta.apk">Descargar para Android</a>
+  <p class="datos">Versión 0.2.0-beta · Tamaño 3.5 MB<br>SHA-256: <code>dd3dd72dddb455075798cda20ab951afe6fc371279480e31d548b55a537f1bf9</code></p>
   <ol>
     <li>Toque <strong>Descargar para Android</strong>. Si el navegador avisa de que el archivo puede ser dañino, elija <strong>Descargar de todos modos</strong>.</li>
     <li>Abra el archivo descargado (aparece abajo en el navegador o en la carpeta <em>Descargas</em>).</li>
-    <li>El teléfono preguntará si permite instalar aplicaciones desde el navegador. Elija su marca:
+    <li>El teléfono preguntará si permite instalar aplicaciones de origen desconocido (desde el navegador). Permítalo según su marca:
       <details><summary>Honor / Huawei</summary><ol><li>Aparece «Por su seguridad, el teléfono no permite instalar aplicaciones de esta fuente». Toque <strong>Ajustes</strong>.</li><li>Encienda <strong>Permitir la instalación de aplicaciones</strong> y vuelva atrás.</li><li>Si aparece «Instalación de aplicaciones externas», marque que entiende el riesgo y toque <strong>Continuar</strong>.</li></ol></details>
       <details><summary>Samsung</summary><ol><li>Toque <strong>Ajustes</strong> en el aviso y encienda <strong>Permitir de esta fuente</strong>.</li><li>Si dice que el <em>Bloqueo automático</em> lo impide: Ajustes → Seguridad y privacidad → Bloqueo automático → apagar, e intente de nuevo.</li></ol></details>
       <details><summary>Xiaomi / Redmi / POCO</summary><ol><li>Toque <strong>Ajustes</strong> en el aviso y encienda <strong>Permitir de esta fuente</strong>.</li><li>MIUI muestra una advertencia con cuenta atrás de 10 segundos: espere y toque <strong>Aceptar</strong>.</li></ol></details>
@@ -57,31 +60,23 @@
       <details><summary>Otros</summary><ol><li>Toque <strong>Ajustes</strong> en el aviso y encienda <strong>Permitir de esta fuente</strong> (o «Instalar aplicaciones desconocidas»); vuelva atrás.</li></ol></details>
     </li>
     <li>Toque <strong>Instalar</strong>. Si Play Protect pregunta, elija <strong>Instalar de todas formas</strong>.</li>
-    <li>Abra <strong>YappyVoz Gmail</strong> y siga la guía: cada pantalla tiene un botón que abre el ajuste que hay que cambiar.</li>
+    <li>Abra <strong>Ya Pagó</strong> y siga la guía. Cuando se lo pida, encienda el <strong>acceso a las notificaciones</strong> de Ya Pagó: así oye los avisos de pago de Yappy.</li>
+    <li><strong>Honor / Huawei</strong>: Ajustes → Aplicaciones → <strong>Inicio de aplicaciones</strong>. Busque <strong>Ya Pagó</strong>, apague «Gestionar automáticamente» y deje encendidas las tres opciones (Inicio automático, Inicio secundario, Ejecutar en segundo plano). <strong>Haga lo mismo con la app Yappy.</strong> Si no, el teléfono las congela con la pantalla apagada y los pagos no suenan.</li>
+    <li>Batería: deje Ya Pagó en <strong>Sin restricciones</strong> (la guía abre ese ajuste) y también Yappy: Ajustes → Aplicaciones → Yappy → Batería → <strong>Sin restricciones</strong>.</li>
   </ol>
 
   <h2 id="windows">Windows (computadora)</h2>
-  <a class="boton" href="https://github.com/jimai929/yappyvoz-site/releases/download/v2026.11.16/YappyVoz-Setup-1.0.0.exe">Descargar para Windows</a>
-  <p class="datos">Versión 1.0.0 · Tamaño 28.6 MB<br>SHA-256: <code>bf92498817e2da6e5eba2f6c9a300571570fcc769487aa8ce5d64ff7f9e9aecf</code></p>
-  <ol>
-    <li>Haga clic en <strong>Descargar para Windows</strong> y abra <code>YappyVoz-Setup-1.0.0.exe</code>.</li>
-    <li>Windows muestra una ventana azul, «Windows protegió su PC», porque el programa es nuevo. Haga clic en <strong>Más información</strong> y después en <strong>Ejecutar de todas formas</strong>.
-      <div class="pantallas">
-        <div class="ss"><small>Paso 1</small><b>Windows protegió su PC</b>SmartScreen de Microsoft Defender impidió el inicio de una aplicación desconocida.<br><u class="marca">Más información</u><div class="fila"><span>No ejecutar</span></div></div>
-        <div class="ss"><small>Paso 2</small><b>Windows protegió su PC</b>SmartScreen de Microsoft Defender impidió el inicio de una aplicación desconocida.<div class="fila"><span class="marca">Ejecutar de todas formas</span><span>No ejecutar</span></div></div>
-      </div>
-    </li>
-    <li>Siga el instalador (no pide contraseña de administrador). Al terminar se abre solo el asistente de YappyVoz.</li>
-  </ol>
+  <p><span class="pronto">Próximamente</span></p>
+  <p>La versión para Windows estará disponible pronto.</p>
 
   <h2>Activación</h2>
-  <p>En la guía, toque <strong>Enviar por WhatsApp</strong>: nos llega el código de su equipo y le devolvemos un enlace. Al tocar el enlace, YappyVoz queda activado.</p>
+  <p>Ya Pagó necesita un <strong>código de activación</strong>. En la guía (o en Ajustes → Activación) toque <strong>Comprar por WhatsApp</strong>, o escríbanos por WhatsApp al <strong>6004-0750</strong>, para pedir una <strong>prueba gratis de 3 días</strong> o comprar la licencia: <strong>$28 al año por teléfono</strong>. Le enviamos un enlace; al tocarlo en el teléfono, Ya Pagó queda activado.</p>
 
   <h2>Comprobar la descarga (opcional)</h2>
-  <p>En Windows, abra PowerShell y escriba <code>Get-FileHash archivo</code>: el resultado debe ser igual al SHA-256 de arriba.</p>
+  <p>En una computadora, el SHA-256 del archivo debe ser igual al de arriba: en Windows, PowerShell <code>Get-FileHash archivo</code>; en macOS, <code>shasum -a 256 archivo</code>.</p>
 
-  <div class="aviso">YappyVoz es un desarrollo independiente. <strong>No está afiliado a Yappy ni a Banco General.</strong></div>
-  <footer>© 2026 YappyVoz · <a href="../">Inicio</a> · <a href="../privacidad/">Política de privacidad</a></footer>
+  <div class="aviso">Ya Pagó es un desarrollo independiente. <strong>No está afiliado a Yappy ni a Banco General.</strong></div>
+  <footer>© 2026 Ya Pagó · <a href="../">Inicio</a> · <a href="../privacidad/">Política de privacidad</a></footer>
 </main>
 </body>
 </html>

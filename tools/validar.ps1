@@ -10,6 +10,7 @@ $tmp = Join-Path ([IO.Path]::GetTempPath()) "yappyvoz-validar-descargas"
 New-Item -ItemType Directory -Force $tmp | Out-Null
 foreach ($p in "android", "windows") {
     $x = $d.$p
+    if (-not $x.url) { Write-Host "$p sin descarga (próximamente)"; continue }
     $destino = Join-Path $tmp $x.archivo
     curl.exe -sSL --fail -o $destino $x.url
     if ($LASTEXITCODE -ne 0) { Write-Host "VALIDACION: no se puede descargar $($x.url)"; exit 1 }

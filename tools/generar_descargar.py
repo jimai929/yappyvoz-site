@@ -1,5 +1,6 @@
 """
 Genera descargar/index.html (es), descargar/zh/ y descargar/en/ a partir de descargas.json.
+Desde 2026-12-02: Ya Pagó, versión de prueba; solo Android (Windows: «Próximamente»).
 Los instaladores están en GitHub Releases; las páginas solo llevan el enlace, el tamaño y el SHA-256.
 
   python tools/generar_descargar.py            escribe las tres páginas
@@ -19,17 +20,26 @@ NOMBRES = {"es": "Español", "zh": "中文", "en": "English"}
 
 T = {
     "es": {
-        "titulo": "Descargar YappyVoz", "desc": "Descarga e instalación de YappyVoz para Android y Windows, paso a paso.",
-        "sub": "Instálelo usted mismo en unos minutos. Al abrirlo, una guía le lleva paso a paso.",
+        "titulo": "Descargar Ya Pagó", "desc": "Descarga e instalación de Ya Pagó para Android, paso a paso.",
+        "beta": "Versión de prueba {version}",
+        "sub": "Ya Pagó dice en voz alta los pagos que le llegan por Yappy. Instálelo usted mismo en unos minutos: al abrirlo, una guía le lleva paso a paso.",
         "qr": "Para abrir esta página en el teléfono, apunte la cámara a este código.",
         "android": "Android (teléfono)", "windows": "Windows (computadora)",
-        "bajar_apk": "Descargar para Android", "bajar_exe": "Descargar para Windows",
+        "bajar_apk": "Descargar para Android",
         "version": "Versión", "tamano": "Tamaño", "sha": "SHA-256",
         "a1": "Toque <strong>Descargar para Android</strong>. Si el navegador avisa de que el archivo puede ser dañino, elija <strong>Descargar de todos modos</strong>.",
         "a2": "Abra el archivo descargado (aparece abajo en el navegador o en la carpeta <em>Descargas</em>).",
-        "a3": "El teléfono preguntará si permite instalar aplicaciones desde el navegador. Elija su marca:",
+        "a3": "El teléfono preguntará si permite instalar aplicaciones de origen desconocido (desde el navegador). Permítalo según su marca:",
         "a4": "Toque <strong>Instalar</strong>. Si Play Protect pregunta, elija <strong>Instalar de todas formas</strong>.",
-        "a5": "Abra <strong>YappyVoz Gmail</strong> y siga la guía: cada pantalla tiene un botón que abre el ajuste que hay que cambiar.",
+        "a5": "Abra <strong>Ya Pagó</strong> y siga la guía. Cuando se lo pida, encienda el <strong>acceso a las notificaciones</strong> de Ya Pagó: así oye los avisos de pago de Yappy.",
+        "a6": "<strong>Honor / Huawei</strong>: Ajustes → Aplicaciones → <strong>Inicio de aplicaciones</strong>. Busque <strong>Ya Pagó</strong>, apague «Gestionar automáticamente» y deje encendidas las tres opciones (Inicio automático, Inicio secundario, Ejecutar en segundo plano). <strong>Haga lo mismo con la app Yappy.</strong> Si no, el teléfono las congela con la pantalla apagada y los pagos no suenan.",
+        "a7": "Batería: deje Ya Pagó en <strong>Sin restricciones</strong> (la guía abre ese ajuste) y también Yappy: Ajustes → Aplicaciones → Yappy → Batería → <strong>Sin restricciones</strong>.",
+        "proximamente": "Próximamente", "proximamente_texto": "La versión para Windows estará disponible pronto.",
+        "activar": "Activación",
+        "activar_texto": "Ya Pagó necesita un <strong>código de activación</strong>. En la guía (o en Ajustes → Activación) toque <strong>Comprar por WhatsApp</strong>, o escríbanos por WhatsApp al <strong>6004-0750</strong>, para pedir una <strong>prueba gratis de 3 días</strong> o comprar la licencia: <strong>$28 al año por teléfono</strong>. Le enviamos un enlace; al tocarlo en el teléfono, Ya Pagó queda activado.",
+        "comprobar": "Comprobar la descarga (opcional)", "comprobar_texto": "En una computadora, el SHA-256 del archivo debe ser igual al de arriba: en Windows, PowerShell <code>Get-FileHash archivo</code>; en macOS, <code>shasum -a 256 archivo</code>.",
+        "aviso": "Ya Pagó es un desarrollo independiente. <strong>No está afiliado a Yappy ni a Banco General.</strong>",
+        "inicio": "Inicio", "privacidad": "Política de privacidad",
         "marcas": {
             "Honor / Huawei": ["Aparece «Por su seguridad, el teléfono no permite instalar aplicaciones de esta fuente». Toque <strong>Ajustes</strong>.",
                                "Encienda <strong>Permitir la instalación de aplicaciones</strong> y vuelva atrás.",
@@ -41,28 +51,28 @@ T = {
             "Motorola": ["Toque <strong>Configuración</strong> en el aviso y encienda <strong>Permitir desde esta fuente</strong>; vuelva atrás."],
             "Otros": ["Toque <strong>Ajustes</strong> en el aviso y encienda <strong>Permitir de esta fuente</strong> (o «Instalar aplicaciones desconocidas»); vuelva atrás."],
         },
-        "w1": "Haga clic en <strong>Descargar para Windows</strong> y abra <code>{exe}</code>.",
-        "w2": "Windows muestra una ventana azul, «Windows protegió su PC», porque el programa es nuevo. Haga clic en <strong>Más información</strong> y después en <strong>Ejecutar de todas formas</strong>.",
-        "w3": "Siga el instalador (no pide contraseña de administrador). Al terminar se abre solo el asistente de YappyVoz.",
-        "ss_titulo": "Windows protegió su PC", "ss_texto": "SmartScreen de Microsoft Defender impidió el inicio de una aplicación desconocida.",
-        "ss_mas": "Más información", "ss_ejecutar": "Ejecutar de todas formas", "ss_no": "No ejecutar", "paso": "Paso",
-        "activar": "Activación", "activar_texto": "En la guía, toque <strong>Enviar por WhatsApp</strong>: nos llega el código de su equipo y le devolvemos un enlace. Al tocar el enlace, YappyVoz queda activado.",
-        "comprobar": "Comprobar la descarga (opcional)", "comprobar_texto": "En Windows, abra PowerShell y escriba <code>Get-FileHash archivo</code>: el resultado debe ser igual al SHA-256 de arriba.",
-        "aviso": "YappyVoz es un desarrollo independiente. <strong>No está afiliado a Yappy ni a Banco General.</strong>",
-        "inicio": "Inicio", "privacidad": "Política de privacidad",
     },
     "zh": {
-        "titulo": "下载 YappyVoz", "desc": "YappyVoz 安卓版和 Windows 版的下载与安装步骤。",
-        "sub": "几分钟就能自己装好。打开后有向导一步一步带着做。",
+        "titulo": "下载 Ya Pagó", "desc": "Ya Pagó 安卓版的下载与安装步骤。",
+        "beta": "测试版 {version}",
+        "sub": "Ya Pagó 会把通过 Yappy 收到的付款大声播报出来。几分钟就能自己装好，打开后有向导一步一步带着做。",
         "qr": "想在手机上打开本页，用相机扫这个码。",
         "android": "安卓（手机）", "windows": "Windows（电脑）",
-        "bajar_apk": "下载安卓版", "bajar_exe": "下载 Windows 版",
+        "bajar_apk": "下载安卓版",
         "version": "版本", "tamano": "大小", "sha": "SHA-256",
         "a1": "点<strong>下载安卓版</strong>。浏览器如果提示文件可能有害，选<strong>仍然下载</strong>。",
         "a2": "打开下载好的文件（浏览器底部，或“下载”文件夹里）。",
-        "a3": "手机会问是否允许从浏览器安装应用。按你的手机品牌操作：",
+        "a3": "手机会问是否允许安装未知来源（浏览器）的应用。按你的手机品牌允许：",
         "a4": "点<strong>安装</strong>。如果 Play Protect 询问，选<strong>仍然安装</strong>。",
-        "a5": "打开 <strong>YappyVoz Gmail</strong>，跟着向导做：每一屏都有按钮，直接跳到要改的设置。",
+        "a5": "打开 <strong>Ya Pagó</strong>，跟着向导做。向导要求时，打开 Ya Pagó 的<strong>通知使用权</strong>：这样它才能听到 Yappy 的收款通知。",
+        "a6": "<strong>荣耀 / 华为</strong>：设置 → 应用 → <strong>应用启动管理</strong>。找到 <strong>Ya Pagó</strong>，关掉「自动管理」，把弹出的三个开关（允许自启动、允许关联启动、允许后台活动）全部打开。<strong>对 Yappy 应用也做一样的设置。</strong>否则熄屏后手机会冻结它们，收款就不响。",
+        "a7": "电池：把 Ya Pagó 设为<strong>不受限制</strong>（向导会打开这个设置），Yappy 也一样：设置 → 应用 → Yappy → 电池 → <strong>不受限制</strong>。",
+        "proximamente": "即将推出", "proximamente_texto": "Windows 版很快就会提供。",
+        "activar": "激活",
+        "activar_texto": "Ya Pagó 需要<strong>激活码</strong>。在向导里（或 设置 → 激活）点 <strong>用 WhatsApp 购买</strong>（西语界面是 «Comprar por WhatsApp»），或者用 WhatsApp 发消息到 <strong>6004-0750</strong>，申请 <strong>3 天免费试用</strong>或购买：<strong>每部手机每年 $28</strong>。我们会回一个链接，在手机上点一下，Ya Pagó 就激活了。",
+        "comprobar": "核对下载的文件（可选）", "comprobar_texto": "在电脑上核对文件的 SHA-256 是否与上面相同：Windows 用 PowerShell 输入 <code>Get-FileHash 文件名</code>；macOS 用 <code>shasum -a 256 文件名</code>。",
+        "aviso": "Ya Pagó 是独立开发的工具，<strong>与 Yappy 和 Banco General 没有关联。</strong>",
+        "inicio": "首页", "privacidad": "隐私政策",
         "marcas": {
             "荣耀 / 华为": ["出现“为了安全，手机不允许安装此来源的应用”，点<strong>设置</strong>。",
                           "打开<strong>允许安装应用</strong>，然后返回。",
@@ -74,28 +84,28 @@ T = {
             "摩托罗拉": ["在提示里点<strong>设置</strong>，打开<strong>允许来自此来源</strong>，然后返回。"],
             "其他": ["在提示里点<strong>设置</strong>，打开<strong>允许来自此来源</strong>（或“安装未知应用”），然后返回。"],
         },
-        "w1": "点<strong>下载 Windows 版</strong>，打开 <code>{exe}</code>。",
-        "w2": "因为程序是新的，Windows 会弹出蓝色窗口“Windows 已保护你的电脑”。点<strong>更多信息</strong>，再点<strong>仍要运行</strong>。",
-        "w3": "按安装程序走完（不需要管理员密码）。装完后 YappyVoz 的向导会自动打开。",
-        "ss_titulo": "Windows 已保护你的电脑", "ss_texto": "Microsoft Defender SmartScreen 阻止了一个未识别的应用启动。",
-        "ss_mas": "更多信息", "ss_ejecutar": "仍要运行", "ss_no": "不运行", "paso": "第",
-        "activar": "激活", "activar_texto": "在向导里点<strong>用 WhatsApp 发送</strong>：我们收到你的设备码后回一个链接，点一下链接就激活了。",
-        "comprobar": "核对下载的文件（可选）", "comprobar_texto": "在 Windows 打开 PowerShell，输入 <code>Get-FileHash 文件名</code>：结果应与上面的 SHA-256 相同。",
-        "aviso": "YappyVoz 是独立开发的工具，<strong>与 Yappy 和 Banco General 没有关联。</strong>",
-        "inicio": "首页", "privacidad": "隐私政策",
     },
     "en": {
-        "titulo": "Download YappyVoz", "desc": "How to download and install YappyVoz for Android and Windows, step by step.",
-        "sub": "Install it yourself in a few minutes. When you open it, a guide walks you through each step.",
+        "titulo": "Download Ya Pagó", "desc": "How to download and install Ya Pagó for Android, step by step.",
+        "beta": "Test version {version}",
+        "sub": "Ya Pagó reads out loud the payments you receive through Yappy. Install it yourself in a few minutes: when you open it, a guide walks you through each step.",
         "qr": "To open this page on your phone, point the camera at this code.",
         "android": "Android (phone)", "windows": "Windows (computer)",
-        "bajar_apk": "Download for Android", "bajar_exe": "Download for Windows",
+        "bajar_apk": "Download for Android",
         "version": "Version", "tamano": "Size", "sha": "SHA-256",
         "a1": "Tap <strong>Download for Android</strong>. If the browser warns the file may be harmful, choose <strong>Download anyway</strong>.",
         "a2": "Open the downloaded file (at the bottom of the browser, or in the <em>Downloads</em> folder).",
-        "a3": "The phone asks whether to allow installing apps from the browser. Pick your brand:",
+        "a3": "The phone asks whether to allow installing apps from unknown sources (the browser). Allow it for your brand:",
         "a4": "Tap <strong>Install</strong>. If Play Protect asks, choose <strong>Install anyway</strong>.",
-        "a5": "Open <strong>YappyVoz Gmail</strong> and follow the guide: every screen has a button that opens the setting to change.",
+        "a5": "Open <strong>Ya Pagó</strong> and follow the guide. When it asks, turn on <strong>notification access</strong> for Ya Pagó: that is how it hears Yappy's payment notices.",
+        "a6": "<strong>Honor / Huawei</strong>: Settings → Apps → <strong>App launch</strong>. Find <strong>Ya Pagó</strong>, turn off «Manage automatically» and leave the three options on (Auto-launch, Secondary launch, Run in background). <strong>Do the same for the Yappy app.</strong> Otherwise the phone freezes them with the screen off and payments are not announced.",
+        "a7": "Battery: set Ya Pagó to <strong>Unrestricted</strong> (the guide opens that setting) and Yappy too: Settings → Apps → Yappy → Battery → <strong>Unrestricted</strong>.",
+        "proximamente": "Coming soon", "proximamente_texto": "The Windows version will be available soon.",
+        "activar": "Activation",
+        "activar_texto": "Ya Pagó needs an <strong>activation code</strong>. In the guide (or Settings → Activation) tap <strong>Buy on WhatsApp</strong> («Comprar por WhatsApp» in Spanish), or write to us on WhatsApp at <strong>6004-0750</strong>, to ask for a <strong>free 3-day trial</strong> or to buy the licence: <strong>$28 a year per phone</strong>. We send you a link; tap it on the phone and Ya Pagó is activated.",
+        "comprobar": "Check the download (optional)", "comprobar_texto": "On a computer, the file's SHA-256 must equal the one above: on Windows, PowerShell <code>Get-FileHash file</code>; on macOS, <code>shasum -a 256 file</code>.",
+        "aviso": "Ya Pagó is an independent project. <strong>It is not affiliated with Yappy or Banco General.</strong>",
+        "inicio": "Home", "privacidad": "Privacy policy",
         "marcas": {
             "Honor / Huawei": ["“For your security, your phone is not allowed to install apps from this source” appears. Tap <strong>Settings</strong>.",
                                "Turn on <strong>Allow app installs</strong> and go back.",
@@ -107,15 +117,6 @@ T = {
             "Motorola": ["Tap <strong>Settings</strong> in the notice and turn on <strong>Allow from this source</strong>; go back."],
             "Others": ["Tap <strong>Settings</strong> in the notice and turn on <strong>Allow from this source</strong> (or “Install unknown apps”); go back."],
         },
-        "w1": "Click <strong>Download for Windows</strong> and open <code>{exe}</code>.",
-        "w2": "Windows shows a blue window, “Windows protected your PC”, because the program is new. Click <strong>More info</strong> and then <strong>Run anyway</strong>.",
-        "w3": "Follow the installer (no administrator password needed). When it finishes, the YappyVoz wizard opens by itself.",
-        "ss_titulo": "Windows protected your PC", "ss_texto": "Microsoft Defender SmartScreen prevented an unrecognized app from starting.",
-        "ss_mas": "More info", "ss_ejecutar": "Run anyway", "ss_no": "Don't run", "paso": "Step",
-        "activar": "Activation", "activar_texto": "In the guide, tap <strong>Send by WhatsApp</strong>: we receive your device code and send back a link. Tap the link and YappyVoz is activated.",
-        "comprobar": "Check the download (optional)", "comprobar_texto": "On Windows, open PowerShell and type <code>Get-FileHash file</code>: the result must equal the SHA-256 above.",
-        "aviso": "YappyVoz is an independent project. <strong>It is not affiliated with Yappy or Banco General.</strong>",
-        "inicio": "Home", "privacidad": "Privacy policy",
     },
 }
 
@@ -143,6 +144,8 @@ CSS = """
     .ss .fila { text-align: right; margin-top: 18px; }
     .ss span { display: inline-block; border: 2px solid #fff; padding: 4px 12px; margin-left: 6px; }
     .ss .marca { outline: 3px solid #ffd54a; outline-offset: 3px; }
+    .beta { display: inline-block; background: #fff4e5; color: #7a4b00; border: 1px solid #e6a23c; border-radius: 14px; padding: 2px 12px; font-weight: 700; font-size: 0.95rem; margin: 0 0 12px; }
+    .pronto { display: inline-block; background: #eee; color: #555; font-weight: 700; padding: 10px 22px; border-radius: 24px; margin: 8px 0; }
     .aviso { background: #fff4e5; border-left: 4px solid #e6a23c; padding: 12px 16px; border-radius: 4px; margin: 32px 0 0; }
     footer { margin-top: 48px; color: #666; font-size: 0.9rem; border-top: 1px solid #ddd; padding-top: 16px; }
     a { color: #0b57d0; }
@@ -159,7 +162,7 @@ def datos(t: dict, d: dict) -> str:
 
 
 def pagina(idioma: str, descargas: dict) -> str:
-    t, a, w = T[idioma], descargas["android"], descargas["windows"]
+    t, a = T[idioma], descargas["android"]  # Windows: «Próximamente», sin descarga
     arriba = "../" if idioma == "es" else "../../"
     idiomas = " · ".join(f"<strong>{n}</strong>" if c == idioma else
                          f'<a href="{SITIO}/descargar/{"" if c == "es" else c + "/"}" lang="{c}" hreflang="{c}">{n}</a>' for c, n in NOMBRES.items())
@@ -168,7 +171,6 @@ def pagina(idioma: str, descargas: dict) -> str:
                        for m, pasos in t["marcas"].items())
     qr = (f'  <div class="qr"><img src="{SITIO}/descargar/qr.svg" alt="QR"><p>{t["qr"]}</p></div>\n'
           if (RAIZ / "descargar" / "qr.svg").exists() else "")
-    n1, n2 = (f'{t["paso"]} 1', f'{t["paso"]} 2') if idioma != "zh" else ("第 1 步", "第 2 步")
     return f"""<!DOCTYPE html>
 <html lang="{idioma}">
 <head>
@@ -183,6 +185,7 @@ def pagina(idioma: str, descargas: dict) -> str:
 <main>
   <p class="idiomas">{idiomas}</p>
   <h1>{t["titulo"]}</h1>
+  <p class="beta">{t["beta"].format(version=html.escape(a["version"]))}</p>
   <p class="sub">{t["sub"]}</p>
 {qr}
   <h2 id="android">{t["android"]}</h2>
@@ -196,21 +199,13 @@ def pagina(idioma: str, descargas: dict) -> str:
     </li>
     <li>{t["a4"]}</li>
     <li>{t["a5"]}</li>
+    <li>{t["a6"]}</li>
+    <li>{t["a7"]}</li>
   </ol>
 
   <h2 id="windows">{t["windows"]}</h2>
-  <a class="boton" href="{w["url"]}">{t["bajar_exe"]}</a>
-  {datos(t, w)}
-  <ol>
-    <li>{t["w1"].format(exe=html.escape(w["archivo"]))}</li>
-    <li>{t["w2"]}
-      <div class="pantallas">
-        <div class="ss"><small>{n1}</small><b>{t["ss_titulo"]}</b>{t["ss_texto"]}<br><u class="marca">{t["ss_mas"]}</u><div class="fila"><span>{t["ss_no"]}</span></div></div>
-        <div class="ss"><small>{n2}</small><b>{t["ss_titulo"]}</b>{t["ss_texto"]}<div class="fila"><span class="marca">{t["ss_ejecutar"]}</span><span>{t["ss_no"]}</span></div></div>
-      </div>
-    </li>
-    <li>{t["w3"]}</li>
-  </ol>
+  <p><span class="pronto">{t["proximamente"]}</span></p>
+  <p>{t["proximamente_texto"]}</p>
 
   <h2>{t["activar"]}</h2>
   <p>{t["activar_texto"]}</p>
@@ -219,7 +214,7 @@ def pagina(idioma: str, descargas: dict) -> str:
   <p>{t["comprobar_texto"]}</p>
 
   <div class="aviso">{t["aviso"]}</div>
-  <footer>© 2026 YappyVoz · <a href="{arriba}">{t["inicio"]}</a> · <a href="{arriba}privacidad/{"" if idioma == "es" else idioma + "/"}">{t["privacidad"]}</a></footer>
+  <footer>© 2026 Ya Pagó · <a href="{arriba}">{t["inicio"]}</a> · <a href="{arriba}privacidad/{"" if idioma == "es" else idioma + "/"}">{t["privacidad"]}</a></footer>
 </main>
 </body>
 </html>

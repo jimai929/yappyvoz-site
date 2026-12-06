@@ -27,7 +27,7 @@
 <main>
   <p class="idiomas"><a href="../" lang="es" hreflang="es">Español</a> · <strong>中文</strong> · <a href="../en/" lang="en" hreflang="en">English</a></p>
   <h1>隐私政策 — Ya Pagó</h1>
-  <p class="fecha">最后更新：2026 年 11 月 10 日</p>
+  <p class="fecha">最后更新：2026 年 12 月 6 日</p>
 
   <p>Ya Pagó 是一款内部使用的工具。它以只读权限读取已授权 Gmail 账号里的 Yappy 通知邮件
     （<code>notificaciones@yappy.com.pa</code>），用来语音播报收到的金额，并保存一份收款记录。
@@ -45,7 +45,7 @@
 
   <h2>保存什么、保存在哪里</h2>
   <ul>
-    <li>所有处理都在<strong>您自己的手机或电脑上</strong>完成。Ya Pagó 没有自己的服务器，不会把您的数据发送到任何地方。</li>
+    <li>邮件和收款的所有处理都在<strong>您自己的手机或电脑上</strong>完成。邮件和收款都不会发送到任何服务器。</li>
     <li><strong>收款记录：</strong>收款记录只保存在本机（日期、金额、付款人简称、确认码），不会发送到任何服务器。
       它用来查询当天、本周或本月的收款，并可以导出为 CSV 或 Excel 文件，保存位置由您选择。
       <strong>不保存付款人的手机号</strong>，也不保存付款留言。</li>
@@ -53,6 +53,18 @@
       以及一份技术日志（每次播报的日期、时间和金额，不含姓名和手机号）。</li>
     <li>如果您为收款记录页开启了 PIN，只保存 PIN 的加密摘要（哈希），不保存 PIN 本身。</li>
     <li>不保存邮件和通知的完整内容。</li>
+  </ul>
+
+  <h2>什么时候会连接我们的服务</h2>
+  <ul>
+    <li><strong>3 天免费试用：</strong>没有激活码就打开 Ya Pagó 时，它会向我们的试用服务器（托管在 Cloudflare）申请免费试用。
+      请求里只有<strong>本机的设备码</strong>（激活时程序显示的那一串：根据设备算出来的编号，不含您的姓名、邮箱和收款）、
+      平台（Windows 或 Android）和程序版本。服务器保存设备码、试用开始日期和平台，用来保证每台设备只试用一次。
+      它不接收也不保存邮件、收款和 Google 账号，数据库里也不保存您的 IP 地址。为防止滥用，Cloudflare 会在一分钟内按 IP 地址
+      统计请求次数；服务器还会把每次请求的技术日志（平台、结果和设备码的最后 4 位）保留几天。</li>
+    <li><strong>更新：</strong>如果您的版本带有自动更新，它会不时访问本网站（<code>voz.gestorpro.us</code>）查看有没有新版本，
+      有的话从 GitHub 下载。这些请求不带您的任何数据，只有程序的名称和版本。</li>
+    <li>和任何网络连接一样，这些服务（Cloudflare 和 GitHub）能看到您连接时的 IP 地址。</li>
   </ul>
 
   <h2>不会做的事</h2>
@@ -74,6 +86,7 @@
     <li>在 <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> 移除 Gmail 权限（名为“Ya Pagó”或“YappyVoz”的条目）。</li>
     <li>卸载应用（Android）或程序（Windows）；卸载时会删除凭据、收款记录和本地日志。
       您导出的 CSV 或 Excel 文件属于您，仍留在您保存的位置。</li>
+    <li>试用服务器保存的设备码不会随卸载删除。需要删除时，请把您的设备码发到联系邮箱，我们会删除。</li>
   </ul>
 
   <div class="aviso">

@@ -27,7 +27,7 @@
 <main>
   <p class="idiomas"><strong>Español</strong> · <a href="zh/" lang="zh" hreflang="zh">中文</a> · <a href="en/" lang="en" hreflang="en">English</a></p>
   <h1>Política de privacidad — Ya Pagó</h1>
-  <p class="fecha">Última actualización: 10 de noviembre de 2026</p>
+  <p class="fecha">Última actualización: 6 de diciembre de 2026</p>
 
   <p>Ya Pagó es una herramienta de uso interno que lee, con permiso de solo lectura, los correos de notificación de Yappy
     (<code>notificaciones@yappy.com.pa</code>) en la cuenta de Gmail autorizada, para anunciar por voz el monto recibido y llevar
@@ -47,7 +47,8 @@
 
   <h2>Qué guarda y dónde</h2>
   <ul>
-    <li>Todo el procesamiento ocurre <strong>en tu propio dispositivo o computadora</strong>. Ya Pagó no tiene servidores propios y no envía tus datos a ningún sitio.</li>
+    <li>Todo el procesamiento de tus correos y de tus pagos ocurre <strong>en tu propio dispositivo o computadora</strong>. Ni los correos
+      ni los pagos se envían a ningún servidor.</li>
     <li><strong>Registro de pagos recibidos:</strong> los pagos recibidos se guardan solo en este equipo (fecha, monto, nombre abreviado,
       confirmación); no se envían a ningún servidor. Sirve para consultar los pagos del día, de la semana o del mes y exportarlos a un archivo
       CSV o Excel que tú eliges dónde guardar. <strong>No se guarda el número de teléfono</strong> de quien paga ni el mensaje del pago.</li>
@@ -55,6 +56,22 @@
       anunciados (para no repetirlos), tus ajustes (idioma, voz) y un registro técnico con fecha, hora y monto de cada anuncio, sin nombres ni teléfonos.</li>
     <li>Si activas el PIN de la página de pagos, se guarda solo una huella cifrada (hash) del PIN, nunca el PIN.</li>
     <li>No guarda el texto completo de los correos ni de las notificaciones.</li>
+  </ul>
+
+  <h2>Cuándo se conecta a nuestros servicios</h2>
+  <ul>
+    <li><strong>Prueba gratis de 3 días:</strong> si abres Ya Pagó sin un código de activación, pide una prueba gratis a nuestro servidor
+      de pruebas (alojado en Cloudflare). La petición lleva solo el <strong>código de este equipo</strong> (el que muestra el programa al
+      activar: un identificador calculado a partir del equipo, que no contiene tu nombre, tu correo ni tus pagos), la plataforma
+      (Windows o Android) y la versión del programa. El servidor guarda el código del equipo, la fecha en que empezó la prueba y la
+      plataforma, para que cada equipo tenga una sola prueba. No recibe ni guarda correos, pagos ni la cuenta de Google, y no guarda
+      tu dirección IP en su base de datos. Para evitar abusos, Cloudflare cuenta durante un minuto las peticiones que llegan desde
+      cada dirección IP, y el servidor anota durante unos días un registro técnico de cada petición (plataforma, resultado y los
+      últimos 4 caracteres del código del equipo).</li>
+    <li><strong>Actualizaciones:</strong> si tu versión trae actualizaciones automáticas, consulta de vez en cuando este sitio
+      (<code>voz.gestorpro.us</code>) para saber si hay una versión nueva y, si la hay, la descarga de GitHub. Esas consultas no llevan
+      ningún dato tuyo: solo el nombre y la versión del programa.</li>
+    <li>Como en cualquier conexión de internet, esos servicios (Cloudflare y GitHub) ven la dirección IP desde la que te conectas.</li>
   </ul>
 
   <h2>Qué no hace</h2>
@@ -77,6 +94,8 @@
     <li>Retira el permiso de Gmail en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> (entrada «Ya Pagó» o «YappyVoz»).</li>
     <li>Desinstala la aplicación (Android) o el programa (Windows); al desinstalar se eliminan la credencial, el registro de pagos y los registros locales.
       Los archivos CSV o Excel que hayas exportado son tuyos y quedan donde los guardaste.</li>
+    <li>El código del equipo que guarda el servidor de pruebas no se borra al desinstalar. Para pedir que lo borremos, escríbenos al
+      correo de contacto con el código de tu equipo.</li>
   </ul>
 
   <div class="aviso">

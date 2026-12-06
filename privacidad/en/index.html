@@ -27,7 +27,7 @@
 <main>
   <p class="idiomas"><a href="../" lang="es" hreflang="es">Español</a> · <a href="../zh/" lang="zh" hreflang="zh">中文</a> · <strong>English</strong></p>
   <h1>Privacy policy — Ya Pagó</h1>
-  <p class="fecha">Last updated: November 10, 2026</p>
+  <p class="fecha">Last updated: December 6, 2026</p>
 
   <p>Ya Pagó is an internal-use tool that reads, with read-only permission, the Yappy notification emails
     (<code>notificaciones@yappy.com.pa</code>) in the authorized Gmail account, in order to announce the received amount by voice and
@@ -47,7 +47,8 @@
 
   <h2>What it stores and where</h2>
   <ul>
-    <li>All processing happens <strong>on your own device or computer</strong>. Ya Pagó has no servers of its own and does not send your data anywhere.</li>
+    <li>All processing of your emails and payments happens <strong>on your own device or computer</strong>. Neither the emails nor the
+      payments are sent to any server.</li>
     <li><strong>Record of received payments:</strong> received payments are stored only on this device (date, amount, abbreviated name,
       confirmation); they are not sent to any server. It lets you look up the payments of the day, week or month and export them to a CSV
       or Excel file that you choose where to save. <strong>The payer's phone number is not stored</strong>, nor is the payment message.</li>
@@ -56,6 +57,21 @@
       announcement, without names or phone numbers.</li>
     <li>If you turn on the PIN for the payments page, only a cryptographic hash of the PIN is stored, never the PIN itself.</li>
     <li>It does not store the full text of the emails or notifications.</li>
+  </ul>
+
+  <h2>When it connects to our services</h2>
+  <ul>
+    <li><strong>3-day free trial:</strong> if you open Ya Pagó without an activation code, it requests a free trial from our trial server
+      (hosted on Cloudflare). The request carries only <strong>this device's code</strong> (the one the program shows when activating: an
+      identifier computed from the device, which does not contain your name, your email or your payments), the platform (Windows or
+      Android) and the program version. The server stores the device code, the date the trial started and the platform, so that each
+      device gets a single trial. It does not receive or store emails, payments or the Google account, and it does not store your IP
+      address in its database. To prevent abuse, Cloudflare counts the requests coming from each IP address for one minute, and the
+      server keeps a technical log of each request for a few days (platform, result and the last 4 characters of the device code).</li>
+    <li><strong>Updates:</strong> if your version includes automatic updates, it checks this site (<code>voz.gestorpro.us</code>) from
+      time to time to see whether there is a new version and, if there is, downloads it from GitHub. These requests carry none of your
+      data: only the program's name and version.</li>
+    <li>As with any internet connection, those services (Cloudflare and GitHub) see the IP address you connect from.</li>
   </ul>
 
   <h2>What it does not do</h2>
@@ -78,6 +94,8 @@
     <li>Remove the Gmail permission at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> (entry “Ya Pagó” or “YappyVoz”).</li>
     <li>Uninstall the app (Android) or the program (Windows); uninstalling removes the credential, the record of payments and the local logs.
       Any CSV or Excel files you exported are yours and stay where you saved them.</li>
+    <li>The device code stored by the trial server is not deleted when you uninstall. To ask us to delete it, write to the contact
+      email with your device code.</li>
   </ul>
 
   <div class="aviso">

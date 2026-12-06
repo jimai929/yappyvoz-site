@@ -25,7 +25,7 @@ T = {
         "sub": "Ya Pagó dice en voz alta los pagos que le llegan por Yappy. Instálelo usted mismo en unos minutos: al abrirlo, una guía le lleva paso a paso.",
         "qr": "Para abrir esta página en el teléfono, apunte la cámara a este código.",
         "android": "Android (teléfono)", "windows": "Windows (computadora)",
-        "bajar_apk": "Descargar para Android",
+        "bajar_apk": "Descargar para Android", "bajar_exe": "Descargar para Windows",
         "version": "Versión", "tamano": "Tamaño", "sha": "SHA-256",
         "a1": "Toque <strong>Descargar para Android</strong>. Si el navegador avisa de que el archivo puede ser dañino, elija <strong>Descargar de todos modos</strong>.",
         "a2": "Abra el archivo descargado (aparece abajo en el navegador o en la carpeta <em>Descargas</em>).",
@@ -58,7 +58,7 @@ T = {
         "sub": "Ya Pagó 会把通过 Yappy 收到的付款大声播报出来。几分钟就能自己装好，打开后有向导一步一步带着做。",
         "qr": "想在手机上打开本页，用相机扫这个码。",
         "android": "安卓（手机）", "windows": "Windows（电脑）",
-        "bajar_apk": "下载安卓版",
+        "bajar_apk": "下载安卓版", "bajar_exe": "下载 Windows 版",
         "version": "版本", "tamano": "大小", "sha": "SHA-256",
         "a1": "点<strong>下载安卓版</strong>。浏览器如果提示文件可能有害，选<strong>仍然下载</strong>。",
         "a2": "打开下载好的文件（浏览器底部，或“下载”文件夹里）。",
@@ -91,7 +91,7 @@ T = {
         "sub": "Ya Pagó reads out loud the payments you receive through Yappy. Install it yourself in a few minutes: when you open it, a guide walks you through each step.",
         "qr": "To open this page on your phone, point the camera at this code.",
         "android": "Android (phone)", "windows": "Windows (computer)",
-        "bajar_apk": "Download for Android",
+        "bajar_apk": "Download for Android", "bajar_exe": "Download for Windows",
         "version": "Version", "tamano": "Size", "sha": "SHA-256",
         "a1": "Tap <strong>Download for Android</strong>. If the browser warns the file may be harmful, choose <strong>Download anyway</strong>.",
         "a2": "Open the downloaded file (at the bottom of the browser, or in the <em>Downloads</em> folder).",
@@ -162,7 +162,12 @@ def datos(t: dict, d: dict) -> str:
 
 
 def pagina(idioma: str, descargas: dict) -> str:
-    t, a = T[idioma], descargas["android"]  # Windows: «Próximamente», sin descarga
+    t, a, w = T[idioma], descargas["android"], descargas["windows"]
+    # Windows: con {"proximamente": true} sale «Próximamente», sin descarga; con los datos del instalador, el botón
+    if w.get("proximamente"):
+        windows = f'<p><span class="pronto">{t["proximamente"]}</span></p>\n  <p>{t["proximamente_texto"]}</p>'
+    else:
+        windows = f'<a class="boton" href="{w["url"]}">{t["bajar_exe"]}</a>\n  {datos(t, w)}'
     arriba = "../" if idioma == "es" else "../../"
     idiomas = " · ".join(f"<strong>{n}</strong>" if c == idioma else
                          f'<a href="{SITIO}/descargar/{"" if c == "es" else c + "/"}" lang="{c}" hreflang="{c}">{n}</a>' for c, n in NOMBRES.items())
@@ -204,8 +209,7 @@ def pagina(idioma: str, descargas: dict) -> str:
   </ol>
 
   <h2 id="windows">{t["windows"]}</h2>
-  <p><span class="pronto">{t["proximamente"]}</span></p>
-  <p>{t["proximamente_texto"]}</p>
+  {windows}
 
   <h2>{t["activar"]}</h2>
   <p>{t["activar_texto"]}</p>

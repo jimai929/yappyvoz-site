@@ -1,6 +1,6 @@
 """
 Genera descargar/index.html (es), descargar/zh/ y descargar/en/ a partir de descargas.json.
-Desde 2026-12-02: Ya Pagó, versión de prueba; solo Android (Windows: «Próximamente»).
+Desde 2026-12-02: Ya Pagó, versión de prueba. Windows: «Próximamente» o, si descargas.json trae el instalador, su botón.
 Los instaladores están en GitHub Releases; las páginas solo llevan el enlace, el tamaño y el SHA-256.
 
   python tools/generar_descargar.py            escribe las tres páginas

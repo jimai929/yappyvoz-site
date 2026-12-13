@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-taK2OeGllBrf4wcwIZLAf8472G4EydIEoot2s+jauag='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Ya Pagó Windows 版 — 测试版</title>
+  <meta name="description" content="Ya Pagó Windows 测试版下载，需要访问码。">
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Microsoft YaHei", "PingFang SC", sans-serif; color: #1c1c1c; background: #fafafa; line-height: 1.6; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    h2 { font-size: 1.35rem; margin: 40px 0 8px; }
+    .idiomas { margin: 0 0 20px; font-size: 0.95rem; }
+    .sub { color: #555; font-size: 1.1rem; margin: 0 0 24px; }
+    .boton { display: inline-block; background: #1f7a5c; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; padding: 14px 28px; border-radius: 28px; margin: 8px 0; }
+    .datos { color: #555; font-size: 0.9rem; margin: 4px 0 16px; }
+    .datos code { word-break: break-all; }
+    ol { padding-left: 22px; } ol > li { margin: 10px 0; }
+    details { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
+    summary { font-weight: 700; cursor: pointer; }
+    .qr { display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+    .qr img { width: 132px; height: 132px; }
+    .pantallas { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0; }
+    .ss { background: #0067c0; color: #fff; width: 300px; padding: 16px 18px; border-radius: 4px; font-family: "Segoe UI", system-ui, sans-serif; font-size: 0.85rem; }
+    .ss b { display: block; font-size: 1.1rem; font-weight: 600; margin: 4px 0 8px; }
+    .ss small { display: block; opacity: 0.8; margin-bottom: 6px; }
+    .ss u { display: inline-block; margin-top: 6px; }
+    .ss .fila { text-align: right; margin-top: 18px; }
+    .ss span { display: inline-block; border: 2px solid #fff; padding: 4px 12px; margin-left: 6px; }
+    .ss .marca { outline: 3px solid #ffd54a; outline-offset: 3px; }
+    .beta { display: inline-block; background: #fff4e5; color: #7a4b00; border: 1px solid #e6a23c; border-radius: 14px; padding: 2px 12px; font-weight: 700; font-size: 0.95rem; margin: 0 0 12px; }
+    .pronto { display: inline-block; background: #eee; color: #555; font-weight: 700; padding: 10px 22px; border-radius: 24px; margin: 8px 0; }
+    .aviso { background: #fff4e5; border-left: 4px solid #e6a23c; padding: 12px 16px; border-radius: 4px; margin: 32px 0 0; }
+    footer { margin-top: 48px; color: #666; font-size: 0.9rem; border-top: 1px solid #ddd; padding-top: 16px; }
+    a { color: #0b57d0; }
+    .acceso { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 12px 0; }
+    .acceso label { display: block; font-weight: 700; margin: 0 0 6px; }
+    .acceso input { box-sizing: border-box; width: 100%; max-width: 380px; font: inherit; font-size: 1.15rem; letter-spacing: 0.04em; padding: 10px 12px; border: 1px solid #888; border-radius: 6px; }
+    button.boton { border: 0; cursor: pointer; font-family: inherit; display: block; margin: 14px 0 4px; }
+    button.boton[disabled] { opacity: 0.5; cursor: default; }
+    progress { display: block; width: 100%; max-width: 380px; height: 14px; margin: 10px 0 0; }
+    .estado { min-height: 1.6em; margin: 10px 0 0; font-weight: 700; }
+    .estado.mal { color: #b3261e; }
+    .estado.bien { color: #1f7a5c; }
+    .nota { color: #555; font-size: 0.9rem; margin: 8px 0 0; }
+    .sinfirma { margin: 0 0 8px; }
+    code { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; }
+    ul { padding-left: 22px; } ul > li { margin: 8px 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="idiomas"><a href="/beta/windows/" lang="es" hreflang="es">Español</a> · <strong>中文</strong> · <a href="/beta/windows/en/" lang="en" hreflang="en">English</a></p>
+  <h1>Ya Pagó Windows 版 — 测试版</h1>
+  <p class="beta">测试版 0.2.2-beta · 凭访问码下载</p>
+  <p class="sub">Ya Pagó 会把 Yappy 收到的款项用语音播报出来。本页面只提供给拿到访问码的人，请不要转发。</p>
+  <div class="aviso sinfirma"><strong>未签名的测试版。</strong>这个安装包还没有代码签名，所以 Windows 在下载或打开它时可能弹出警告，个别电脑可能直接拦截。<strong>请不要关闭 Windows 的任何防护</strong>（SmartScreen、杀毒软件、智能应用控制）：如果 Windows 不让安装，请停下来并联系我们。</div>
+
+  <h2 id="descargar">下载</h2>
+  <p class="datos">文件 <code>YaPago-Setup-0.2.2-beta.exe</code> · 版本 0.2.2-beta · 大小 30.6 MB (32,136,037 字节)<br>
+    SHA-256: <code>521976d93763063a61c78c0a73a22134eef62a2f1f90ffc6676a93e48502c5de</code></p>
+  <form class="acceso" id="acceso" autocomplete="off">
+    <label for="codigo">访问码</label>
+    <input id="codigo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX">
+    <button class="boton" id="bajar" type="submit" disabled>下载 Windows 版</button>
+    <progress id="barra" max="100" value="0" hidden></progress>
+    <p class="estado mal" id="estado" role="status" aria-live="polite">本页面需要 JavaScript 和较新的浏览器（Edge、Chrome 或 Firefox）。</p>
+    <p class="nota"><a id="guardar" href="#descargar" hidden>如果文件没有自动开始保存，请点这里：保存 YaPago-Setup-0.2.2-beta.exe</a></p>
+    <p class="nota">文件是加密传输的。浏览器用访问码解开文件，核对 SHA-256 与上面一致后才保存。访问码不会离开您的浏览器。</p>
+  </form>
+
+  <h2>需要准备</h2>
+  <ul>
+    <li>一台 64 位 Windows 10（22H2）或 Windows 11 电脑，带音箱或喇叭。</li>
+    <li>能上网。</li>
+    <li>Yappy 给您店里发收款通知的那个 Gmail 账号。</li>
+    <li>想听到收款播报的时候，电脑要开着，并且已经登录 Windows。</li>
+  </ul>
+
+  <h2>安装</h2>
+  <ol>
+    <li>输入访问码，点<strong>下载 Windows 版</strong>，等它完成：文件 <code>YaPago-Setup-0.2.2-beta.exe</code> 会保存在<em>下载</em>文件夹。</li>
+    <li>如果浏览器提示这个文件“不常下载”，请选择保留（<strong>保留</strong>；在 Edge 里是：“…” → <strong>保留</strong> → <strong>显示更多</strong> → <strong>仍然保留</strong>）。</li>
+    <li>打开这个文件。<strong>安装不需要管理员密码</strong>；如果 Windows 要求输入，请取消并联系我们。</li>
+    <li>如果出现“Windows 已保护你的电脑”（这是 Microsoft Defender SmartScreen，下载人数还不多的新程序都会出现）：点<strong>更多信息</strong>，确认文件名是 <code>YaPago-Setup-0.2.2-beta.exe</code>，再点<strong>仍要运行</strong>。</li>
+    <li>安装完成后会自动打开 Ya Pagó 向导。<strong>3 天免费试用</strong>自动开始（每台电脑一次）。按步骤完成：语音、连接 Gmail（只读权限）、开机自动运行。</li>
+  </ol>
+
+  <h2>如果 Windows 不让安装或不让打开 Ya Pagó</h2>
+  <ul>
+    <li><strong>智能应用控制</strong>（Smart App Control，部分 Windows 11 电脑开启）：窗口提示已阻止这个文件，而且没有继续的按钮。安装时可能出现，装好以后打开 Ya Pagó 时也可能出现。<strong>请不要关闭它</strong>：它在保护您的电脑，而且关闭后可能要重装 Windows 才能再开启。请把提示拍照发给我们。</li>
+    <li><strong>杀毒软件</strong>：不要关闭，也不要自行添加例外。请把提示拍照发给我们。</li>
+  </ul>
+  <p>WhatsApp 联系我们：<strong>6004-0750</strong>。</p>
+
+  <h2>这个版本会发送什么</h2>
+  <ul>
+    <li>Ya Pagó 直接从您的 Gmail（Google）读取收款通知，只有只读权限。收款记录只保存在您自己的电脑上；邮件和收款都不会发送到其它任何服务器。</li>
+    <li><strong>免费试用：</strong>没有激活码就打开时，Ya Pagó 会向我们的试用服务器（托管在 Cloudflare）申请试用。只发送<strong>本机的设备码</strong>（激活时程序显示的那一串：根据设备算出来的编号，不含您的姓名、邮箱和收款）、平台（Windows）和程序版本。服务器保存设备码、试用开始日期和平台，用来保证每台设备只试用一次；数据库里不保存您的 IP 地址。为防止滥用，Cloudflare 会在一分钟内按 IP 地址统计请求次数；服务器还会把每次请求的技术日志（平台、结果和设备码的最后 4 位）保留几天。</li>
+    <li><strong>更新：</strong>Ya Pagó 会不时访问本网站查看有没有新版本，有的话从 GitHub 下载。只发送程序的名称和版本。</li>
+    <li><strong>日期：</strong>为了不依赖电脑自己的时钟来确认日期，Ya Pagó 最多每小时向 Google 的一台服务器查询一次时间。这个请求不带您的任何数据。</li>
+    <li><strong>WhatsApp：</strong>“帮助”和“购买”按钮会打开 WhatsApp，并带上一条写好的消息（本机的设备码，或者 Windows 版本和程序版本）。点按钮时，这条消息就包含在打开 WhatsApp 的网址里；发不发由您决定。</li>
+    <li>和任何网络连接一样，这些服务（Google、Cloudflare 和 GitHub）能看到您连接时的 IP 地址。</li>
+    <li>本页面由 GitHub 提供。访问码只在您的浏览器里核对，不会发送到任何地方。</li>
+    <li>免费试用、更新和查询日期这三项是 Windows 版新增的，已发布的<a href="../../../privacidad/zh/">隐私政策</a>里还没有写。</li>
+  </ul>
+
+  <h2>核对下载的文件（可选）</h2>
+  <p>页面在保存文件前已经核对过 SHA-256。想自己再核对一次，可以在 PowerShell 里运行 <code>Get-FileHash $HOME\Downloads\YaPago-Setup-0.2.2-beta.exe -Algorithm SHA256</code>，结果必须和上面的 SHA-256 完全一致。</p>
+
+  <div class="aviso">Ya Pagó 是独立开发的工具，<strong>与 Yappy 和 Banco General 没有关联。</strong></div>
+  <footer>© 2026 Ya Pagó · <a href="../../../">首页</a> · <a href="../../../privacidad/zh/">隐私政策</a></footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var C = {"archivo": "YaPago-Setup-0.2.2-beta.exe", "url": "/beta/windows/YaPago-Setup-0.2.2-beta.bin", "bytes": 32136037, "sha256": "521976d93763063a61c78c0a73a22134eef62a2f1f90ffc6676a93e48502c5de", "bytesCifrado": 32136085, "formato": "YPB1", "iteraciones": 600000, "sal": "3c4964f81df5d2e207ea2ad30df7662f", "verificador": "0d904aa075a5becc6692cbb1423df2d67f181014d0fb6c5173a338ed7adb9debbc967389a451b85e6f21c2cf", "largo": 20};
+  var T = {"navegador": "本页面需要 JavaScript 和较新的浏览器（Edge、Chrome 或 Firefox）。", "falta": "请输入完整的访问码（20 位字母和数字）。", "comprobando": "正在核对访问码…", "codigo": "访问码不正确，请检查后重试。", "bajando": "正在下载… {p}%", "abriendo": "正在解开并核对文件…", "listo": "完成：SHA-256 核对一致。文件 YaPago-Setup-0.2.2-beta.exe 正在保存到“下载”文件夹。", "red": "文件下载失败。请检查网络后重试。", "archivo": "下载到的文件不对。请刷新页面重试；如果还是这样，请联系我们。", "error": "下载没有完成。请刷新页面重试。"};
+  var formulario = document.getElementById("acceso"), campo = document.getElementById("codigo"),
+      boton = document.getElementById("bajar"), estado = document.getElementById("estado"),
+      barra = document.getElementById("barra"), guardar = document.getElementById("guardar");
+  var descargado = null, enlace = null;
+
+  function decir(texto, clase) { estado.textContent = texto; estado.className = "estado" + (clase ? " " + clase : ""); }
+  function normalizar(s) { return s.toUpperCase().replace(/[^0-9A-Z]/g, ""); }
+  function deHex(h) { var b = new Uint8Array(h.length / 2); for (var i = 0; i < b.length; i++) b[i] = parseInt(h.substr(2 * i, 2), 16); return b; }
+  function aHex(d) { var b = new Uint8Array(d), s = ""; for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? "0" : "") + b[i].toString(16); return s; }
+  function Fallo(tipo) { this.tipo = tipo; }
+
+  async function llave(codigo) {
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(codigo), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: deHex(C.sal), iterations: C.iteraciones, hash: "SHA-256" },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  }
+
+  // El contenido, o null si la llave no es la de estos datos (o los datos están cambiados)
+  async function abrir(clave, nonce, datos, asociado) {
+    try {
+      return await crypto.subtle.decrypt({ name: "AES-GCM", iv: nonce, additionalData: asociado, tagLength: 128 }, clave, datos);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function descargar() {
+    if (descargado) return descargado;
+    var r = await fetch(C.url, { credentials: "omit" });
+    if (!r.ok) throw new Fallo("red");
+    var datos = new Uint8Array(C.bytesCifrado), n = 0;
+    if (r.body && r.body.getReader) {
+      var lector = r.body.getReader();
+      for (;;) {
+        var parte = await lector.read();
+        if (parte.done) break;
+        if (n + parte.value.length > datos.length) throw new Fallo("archivo");
+        datos.set(parte.value, n);
+        n += parte.value.length;
+        barra.value = Math.floor(100 * n / datos.length);
+        decir(T.bajando.replace("{p}", barra.value));
+      }
+    } else {
+      var todo = new Uint8Array(await r.arrayBuffer());
+      if (todo.length !== datos.length) throw new Fallo("archivo");
+      datos = todo;
+      n = todo.length;
+    }
+    if (n !== datos.length) throw new Fallo("archivo");
+    descargado = datos;
+    return datos;
+  }
+
+  async function alPulsar() {
+    var codigo = normalizar(campo.value);
+    if (codigo.length < C.largo) throw new Fallo("falta");
+    decir(T.comprobando);
+    var clave = await llave(codigo), v = deHex(C.verificador);
+    if (!(await abrir(clave, v.subarray(0, 12), v.subarray(12), new TextEncoder().encode(C.formato + "v")))) throw new Fallo("codigo");
+    barra.value = 0;
+    barra.hidden = false;
+    var datos = await descargar();
+    if (new TextDecoder().decode(datos.subarray(0, 4)) !== C.formato || aHex(datos.subarray(4, 20)) !== C.sal) throw new Fallo("archivo");
+    decir(T.abriendo);
+    var claro = await abrir(clave, datos.subarray(20, 32), datos.subarray(32), datos.subarray(0, 32));
+    if (!claro || claro.byteLength !== C.bytes) throw new Fallo("archivo");
+    if (aHex(await crypto.subtle.digest("SHA-256", claro)) !== C.sha256) throw new Fallo("archivo");
+    descargado = null;
+    if (enlace) URL.revokeObjectURL(enlace);
+    enlace = URL.createObjectURL(new Blob([claro], { type: "application/octet-stream" }));
+    guardar.href = enlace;
+    guardar.download = C.archivo;
+    guardar.hidden = false;
+    barra.hidden = true;
+    decir(T.listo, "bien");
+    guardar.click();
+  }
+
+  if (!(window.crypto && crypto.subtle && window.fetch && window.TextEncoder && window.Blob && window.URL && URL.createObjectURL)) {
+    decir(T.navegador, "mal");
+    return;
+  }
+  formulario.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (boton.disabled) return;
+    boton.disabled = true;
+    guardar.hidden = true;
+    alPulsar().catch(function (err) {
+      barra.hidden = true;
+      decir(err instanceof Fallo ? T[err.tipo] : err instanceof TypeError ? T.red : T.error, "mal");
+    }).then(function () { boton.disabled = false; });
+  });
+  decir("");
+  boton.disabled = false;
+})();
+</script>
+</body>
+</html>

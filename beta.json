@@ -1,0 +1,18 @@
+{
+  "windows": {
+    "archivo": "YaPago-Setup-0.2.2-beta.exe",
+    "version": "0.2.2-beta",
+    "commit": "e2bf09e",
+    "bytes": 32136037,
+    "sha256": "521976D93763063A61C78C0A73A22134EEF62A2F1F90FFC6676A93E48502C5DE",
+    "cifrado": {
+      "archivo": "YaPago-Setup-0.2.2-beta.bin",
+      "formato": "YPB1",
+      "bytes": 32136085,
+      "sha256": "409B3990F9099B124650E260C824705188A8452798A513AFB6D5E0B19DD78D15",
+      "iteraciones": 600000,
+      "sal": "3c4964f81df5d2e207ea2ad30df7662f",
+      "verificador": "0d904aa075a5becc6692cbb1423df2d67f181014d0fb6c5173a338ed7adb9debbc967389a451b85e6f21c2cf"
+    }
+  }
+}

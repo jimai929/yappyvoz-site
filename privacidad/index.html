@@ -32,7 +32,7 @@
   <p>Ya Pagó es una herramienta de uso interno que lee, con permiso de solo lectura, los correos de notificación de Yappy
     (<code>notificaciones@yappy.com.pa</code>) en la cuenta de Gmail autorizada, para anunciar por voz el monto recibido y llevar
     un registro de los pagos recibidos. Los pagos recibidos se guardan solo en este equipo (fecha, monto, nombre abreviado,
-    confirmación); no se envían a ningún servidor. No accede a otros mensajes, no comparte datos con terceros y no está afiliada a
+    confirmación); no se envían a ningún servidor. No accede a otros mensajes, no vende ni cede tus datos a terceros y no está afiliada a
     Yappy ni a Banco General. El acceso puede revocarse en cualquier momento desde
     <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</p>
 
@@ -66,25 +66,64 @@
       activar: un identificador calculado a partir del equipo, que no contiene tu nombre, tu correo ni tus pagos), la plataforma
       (Windows o Android) y la versión del programa. El servidor guarda el código del equipo, la fecha en que empezó la prueba y la
       plataforma, para que cada equipo tenga una sola prueba. No recibe ni guarda correos, pagos ni la cuenta de Google, y no guarda
-      tu dirección IP en su base de datos. Para evitar abusos, Cloudflare cuenta durante un minuto las peticiones que llegan desde
-      cada dirección IP, y el servidor anota durante unos días un registro técnico de cada petición (plataforma, resultado y los
-      últimos 4 caracteres del código del equipo).</li>
+      tu dirección IP en su base de datos. Para evitar abusos, Cloudflare cuenta las peticiones que llegan desde cada dirección IP
+      en periodos de un minuto. Por cada petición, el servidor escribe además una línea técnica en el servicio de registros de
+      Cloudflare. En esa línea nuestro servidor pone como mucho la plataforma, el resultado y los últimos 4 caracteres del código del
+      equipo; Cloudflare puede añadirle sus propios datos técnicos de la petición y la conserva según las condiciones de ese servicio.</li>
     <li><strong>Actualizaciones:</strong> si tu versión trae actualizaciones automáticas, consulta de vez en cuando este sitio
       (<code>voz.gestorpro.us</code>) para saber si hay una versión nueva y, si la hay, la descarga de GitHub. Esas consultas no llevan
       ningún dato tuyo: solo el nombre y la versión del programa.</li>
     <li><strong>Fecha:</strong> la versión de Windows consulta, como mucho una vez por hora, la hora de un servidor de Google, para
       comprobar la fecha sin depender del reloj del equipo. Esa consulta no lleva ningún dato tuyo.</li>
-    <li><strong>WhatsApp:</strong> los botones de ayuda y de compra abren WhatsApp con un mensaje ya escrito, que puede llevar el código
-      de este equipo o la versión del sistema y la del programa. Al pulsarlos, ese mensaje va en la dirección que se abre en WhatsApp;
-      enviarlo lo decides tú.</li>
-    <li>Como en cualquier conexión de internet, esos servicios (Google, Cloudflare y GitHub) ven la dirección IP desde la que te conectas.</li>
+    <li><strong>WhatsApp:</strong> el botón de ayuda, el de compra o renovación y, en Android, el de aviso a soporte abren WhatsApp
+      con un mensaje ya escrito. Según el botón, ese mensaje puede llevar el código de este equipo, el paso de la instalación o el
+      motivo por el que pides ayuda, la versión del programa y la del sistema (en Android, también la marca y el modelo del teléfono)
+      y, si avisas a soporte de avisos de Yappy que no se pudieron leer, cuántos fueron. Al pulsarlos se abre una dirección de WhatsApp
+      (<code>wa.me</code>) que lleva ese mensaje: esa dirección llega a WhatsApp aunque después no envíes el mensaje. Enviárnoslo lo
+      decides tú.</li>
+    <li>Como en cualquier conexión de internet, esos servicios (Google, Cloudflare, GitHub y WhatsApp) ven la dirección IP desde la que te conectas.</li>
+  </ul>
+
+  <h2>Compra y activación</h2>
+  <ul>
+    <li><strong>Compra por WhatsApp:</strong> la licencia se compra hablando con nosotros por WhatsApp. De esa conversación tenemos tu
+      número de WhatsApp, el nombre de tu perfil y lo que nos escribas o envíes (por ejemplo, el código de tu equipo o una foto de la
+      pantalla). La conversación queda en la cuenta de WhatsApp del vendedor y se usa para venderte la licencia y darte soporte.
+      La licencia se paga por Yappy al vendedor, fuera del programa: el vendedor ve ese cobro en su propia aplicación de Yappy, con
+      los datos que Yappy muestra a quien recibe un pago (por ejemplo, tu nombre y el monto), y lo usa para comprobar el pago.
+      Ya Pagó no procesa pagos ni guarda datos de tarjetas ni de cuentas bancarias.</li>
+    <li><strong>Registro de códigos emitidos:</strong> por cada código de activación que emitimos anotamos la fecha y la hora, el
+      código del equipo, la fecha de vencimiento, la plataforma (Windows o Android), si fue un cambio de equipo (y el código del equipo
+      anterior), una nota breve si la hay (por ejemplo, el tipo de licencia y para quién es) y el propio código de activación. Sirve
+      para renovar la licencia, pasarla a otro equipo y comprobar qué códigos se le han emitido ya a un equipo. La herramienta con la
+      que se emiten los códigos anota además, en su propio registro técnico, la fecha y la hora, el código del equipo (y, en un cambio,
+      el del anterior), la plataforma y el vencimiento de cada emisión, y los códigos de equipo que se consultan.
+      Los dos registros se guardan en archivos en la computadora del vendedor; no están en este sitio ni en el servidor de pruebas.</li>
+    <li><strong>Enlace de activación:</strong> el código de activación te llega por WhatsApp, normalmente dentro de un enlace a este
+      sitio (<code>voz.gestorpro.us/activar</code>). Al abrirlo, la dirección completa, con el código de activación, llega al servidor
+      que aloja este sitio (GitHub), como la de cualquier página que visitas. La página no lo envía a ningún otro lugar: lo pone en el
+      botón que abre el programa instalado, y es el programa el que lo comprueba en tu equipo, sin consultar ningún servidor. El
+      código de activación contiene el código de tu equipo y la fecha de vencimiento, y solo sirve en ese equipo.</li>
+  </ul>
+
+  <h2>Servicios de terceros</h2>
+  <p>Ya Pagó no vende ni cede tus datos a terceros, ni los usa para publicidad. Para funcionar se apoya en estos servicios, que
+    tratan lo que reciben según sus propias políticas de privacidad:</p>
+  <ul>
+    <li><strong>Google:</strong> Gmail (el programa lee tus correos de Yappy directamente de Google, con tu permiso; no pasan por
+      ningún servidor nuestro), la autorización de acceso y, en Windows, la consulta de la hora.</li>
+    <li><strong>Cloudflare:</strong> aloja el servidor de pruebas; recibe la petición de prueba gratis descrita arriba.</li>
+    <li><strong>GitHub:</strong> aloja este sitio y los archivos de descarga y de actualización; recibe las visitas a estas páginas
+      (también la del enlace de activación), las consultas de actualización y las descargas.</li>
+    <li><strong>WhatsApp (Meta):</strong> recibe la dirección que abren los botones de WhatsApp, con su mensaje ya escrito, y las
+      conversaciones de compra y de soporte.</li>
   </ul>
 
   <h2>Qué no hace</h2>
   <ul>
     <li>No envía, borra, mueve ni modifica correos.</li>
     <li>No lee correos de otros remitentes ni otras carpetas.</li>
-    <li>No comparte, vende ni transfiere datos a terceros, ni los usa para publicidad.</li>
+    <li>No vende ni cede tus datos a terceros, ni los usa para publicidad.</li>
     <li>No mueve dinero ni accede a cuentas bancarias.</li>
   </ul>
 
@@ -100,8 +139,18 @@
     <li>Retira el permiso de Gmail en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> (entrada «Ya Pagó» o «YappyVoz»).</li>
     <li>Desinstala la aplicación (Android) o el programa (Windows); al desinstalar se eliminan la credencial, el registro de pagos y los registros locales.
       Los archivos CSV o Excel que hayas exportado son tuyos y quedan donde los guardaste.</li>
-    <li>El código del equipo que guarda el servidor de pruebas no se borra al desinstalar. Para pedir que lo borremos, escríbenos al
-      correo de contacto con el código de tu equipo.</li>
+    <li><strong>Servidor de pruebas:</strong> el código del equipo que guarda el servidor de pruebas no se borra al desinstalar. Si
+      nos lo pides, lo borramos de la base de datos del servidor.</li>
+    <li><strong>Compra y activación:</strong> si nos lo pides, borramos nuestra copia de la conversación de WhatsApp y las anotaciones
+      de tu equipo en el registro de códigos emitidos y en el registro técnico de la herramienta de emisión. Ten en cuenta que, sin esas
+      anotaciones, ya no podremos pasar tu licencia a otro equipo.</li>
+    <li><strong>Cómo pedirlo:</strong> escríbenos al correo de contacto con el código de tu equipo y, si quieres que borremos la
+      conversación de WhatsApp, el número desde el que nos escribiste; con eso encontramos tus datos. Dinos qué quieres que borremos
+      y te contestaremos qué se ha borrado.</li>
+    <li><strong>Lo que queda fuera:</strong> no podemos borrar lo que está en tu equipo (se borra al desinstalar), ni tu copia de la
+      conversación de WhatsApp, ni el registro del pago en Yappy o en el banco, ni lo que Google, Cloudflare, GitHub o WhatsApp
+      conserven en sus propios sistemas. Tampoco se borran a petición las líneas técnicas del servidor de pruebas (nuestro servidor no
+      escribe en ellas el código del equipo entero, solo sus últimos 4 caracteres).</li>
   </ul>
 
   <div class="aviso">

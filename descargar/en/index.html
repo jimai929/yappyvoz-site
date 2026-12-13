@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download Ya Pagó</title>
-  <meta name="description" content="How to download and install Ya Pagó for Android, step by step.">
+  <meta name="description" content="Download Ya Pagó for Windows or Android: it says out loud the payments you receive through Yappy. 3-day free trial, no sign-up, no credit card.">
   <link rel="alternate" hreflang="es" href="https://voz.gestorpro.us/descargar/">
   <link rel="alternate" hreflang="zh" href="https://voz.gestorpro.us/descargar/zh/">
   <link rel="alternate" hreflang="en" href="https://voz.gestorpro.us/descargar/en/">
@@ -14,12 +14,19 @@
     main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
     h1 { font-size: 2rem; margin: 0 0 8px; }
     h2 { font-size: 1.35rem; margin: 40px 0 8px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 6px; }
+    .ir { margin: 0 0 8px; }
     .idiomas { margin: 0 0 20px; font-size: 0.95rem; }
     .sub { color: #555; font-size: 1.1rem; margin: 0 0 24px; }
     .boton { display: inline-block; background: #1f7a5c; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; padding: 14px 28px; border-radius: 28px; margin: 8px 0; }
     .datos { color: #555; font-size: 0.9rem; margin: 4px 0 16px; }
     .datos code { word-break: break-all; }
     ol { padding-left: 22px; } ol > li { margin: 10px 0; }
+    ul { padding-left: 22px; } ul > li { margin: 8px 0; }
+    .puntos { list-style: none; padding: 0; margin: 12px 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+    .puntos > li { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px 14px; margin: 0; }
+    .sinfirma { margin: 16px 0; }
+    code { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; }
     details { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
     summary { font-weight: 700; cursor: pointer; }
     .qr { display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
@@ -43,12 +50,61 @@
 <main>
   <p class="idiomas"><a href="https://voz.gestorpro.us/descargar/" lang="es" hreflang="es">Español</a> · <a href="https://voz.gestorpro.us/descargar/zh/" lang="zh" hreflang="zh">中文</a> · <strong>English</strong></p>
   <h1>Download Ya Pagó</h1>
-  <p class="beta">Test version 0.2.0-beta</p>
-  <p class="sub">Ya Pagó reads out loud the payments you receive through Yappy. Install it yourself in a few minutes: when you open it, a guide walks you through each step.</p>
+  <p class="sub">Ya Pagó automatically reads out loud the payments you receive through Yappy. Install it yourself in a few minutes: when you open it, a guide walks you through each step.</p>
+  <p class="ir"><a href="#windows">Windows (computer)</a> · <a href="#android">Android (phone)</a></p>
+
+  <h2 id="windows">Windows (computer)</h2>
+  <p class="beta">Beta version 0.2.2-beta · not code-signed</p>
+  <p><a class="boton" id="bajar-windows" href="https://github.com/jimai929/yappyvoz-site/releases/download/windows-0.2.2-beta/YaPago-Setup-0.2.2-beta.exe">Download free for Windows</a></p>
+  <ul class="puntos">
+    <li><strong>3-day free trial.</strong> It starts by itself the first time you open the program (one per computer).</li>
+    <li><strong>$28 a year per device.</strong> If it works for you, buy the annual licence on WhatsApp from the program itself.</li>
+    <li><strong>Announces Yappy payments automatically.</strong> When a payment arrives, it says the amount out loud through the speakers.</li>
+    <li><strong>No sign-up, no credit card.</strong> You do not create any account: you only connect, with read-only permission, the Gmail where you already receive Yappy's notices.</li>
+  </ul>
+  <div class="aviso sinfirma"><strong>Beta (test) version, not code-signed yet.</strong> This installer does not carry a code signature yet. That is why Windows may show a warning when you download or open it and, on some computers, may block it. <strong>Do not turn off any Windows protection</strong> (SmartScreen, antivirus, Smart App Control): if Windows does not let you install, stop and contact us.</div>
+  <details>
+    <summary>What you need and how to install it</summary>
+    <ul>
+      <li>A computer with 64-bit Windows 10 (22H2) or Windows 11, with speakers.</li>
+      <li>Internet.</li>
+      <li>The Gmail account where Yappy sends your business's payment notices.</li>
+      <li>The computer on and signed in to Windows whenever you want to hear the payments.</li>
+    </ul>
+    <ol>
+      <li>Click <strong>Download free for Windows</strong>. The file <code>YaPago-Setup-0.2.2-beta.exe</code> is saved in the <em>Downloads</em> folder.</li>
+      <li>If the browser warns that the file “isn't commonly downloaded”, choose to keep it (<strong>Keep</strong>; in Edge: “…” → <strong>Keep</strong> → <strong>Show more</strong> → <strong>Keep anyway</strong>).</li>
+      <li>Open the file. <strong>It does not ask for an administrator password</strong>; if Windows asks for one, cancel and contact us.</li>
+      <li>If “Windows protected your PC” appears (this is Microsoft Defender SmartScreen; it shows up for new programs that few people have downloaded yet): click <strong>More info</strong>, check that the file is <code>YaPago-Setup-0.2.2-beta.exe</code> and click <strong>Run anyway</strong>.</li>
+      <li>When it finishes, the Ya Pagó setup assistant opens. The <strong>3-day free trial</strong> starts by itself (one per computer). Follow the steps: voice, connect Gmail (read-only permission) and automatic start.</li>
+      <li>When connecting Gmail, Google may warn “Google hasn't verified this app”: click <strong>Advanced</strong> and continue. The only permission requested is to <strong>view</strong> your email (read-only); if anything else is requested, cancel and contact us.</li>
+      <li>To keep using it after the trial, click <strong>Buy on WhatsApp</strong> in the program: the licence costs <strong>$28 a year per device</strong>. We send you a link (or a code) that activates Ya Pagó on that computer.</li>
+    </ol>
+  </details>
+  <details>
+    <summary>If Windows does not let you install or open Ya Pagó</summary>
+    <ul>
+      <li><strong>Smart App Control</strong> (on some Windows 11 computers): the window says it blocked the file and has no button to continue. It can appear when installing or, later, when opening Ya Pagó. <strong>Do not turn it off</strong>: it protects your computer, and afterwards you may not be able to turn it back on without reinstalling Windows. Take a photo of the message and contact us.</li>
+      <li><strong>Antivirus</strong>: do not turn it off or add exceptions. Take a photo of the warning and send it to us.</li>
+    </ul>
+    <p>Write to us on WhatsApp: <strong>6004-0750</strong>.</p>
+  </details>
+  <details>
+    <summary>What data the Windows version sends</summary>
+    <ul>
+      <li>Ya Pagó reads the payment notices directly from your Gmail (Google), with read-only permission. The payments are stored only on your own computer; neither the emails nor the payments are sent to any other server.</li>
+      <li><strong>Free trial:</strong> when it opens without an activation code, Ya Pagó requests the trial from our trial server (hosted on Cloudflare). It sends only <strong>this device's code</strong> (the one the program shows when activating: an identifier computed from the device, which does not contain your name, your email or your payments), the platform (Windows) and the program version. The server stores the device code, the date the trial started and the platform, so that each device gets a single trial; it does not store your IP address in its database. To prevent abuse, Cloudflare counts the requests coming from each IP address in one-minute periods. For each request the server also writes one technical line to Cloudflare's logging service. In that line our server puts at most the platform, the result and the last 4 characters of the device code; Cloudflare may add its own technical data about the request and keeps the line under the terms of that service.</li>
+      <li><strong>Updates:</strong> from time to time Ya Pagó checks this site to see whether there is a new version and, if there is, downloads it from GitHub. It sends only the program's name and version.</li>
+      <li><strong>Date:</strong> to check the date without relying on the computer's clock, Ya Pagó asks a Google server for the time, at most once an hour. That request carries none of your data.</li>
+      <li><strong>WhatsApp:</strong> the help button and the purchase or renewal button open WhatsApp with a message already written. Depending on the button, that message may carry this device's code, the installation step or the reason you are asking for help, and the program version and the Windows version. Using them opens a WhatsApp address (<code>wa.me</code>) that carries that message: that address reaches WhatsApp even if you do not send the message afterwards. Whether to send it to us is up to you.</li>
+      <li>As with any internet connection, those services (Google, Cloudflare, GitHub and WhatsApp) see the IP address you connect from. This page and the installer are served from GitHub.</li>
+      <li>The free trial, the updates, the date check and the WhatsApp buttons are not yet in the published <a href="../../privacidad/en/">privacy policy</a>: this section describes what this version does.</li>
+    </ul>
+  </details>
 
   <h2 id="android">Android (phone)</h2>
-  <a class="boton" href="https://github.com/jimai929/yappyvoz-site/releases/download/v2026.12.02-beta/YaPago-Android-0.2.0-beta.apk">Download for Android</a>
-  <p class="datos">Version 0.2.0-beta · Size 3.5 MB<br>SHA-256: <code>dd3dd72dddb455075798cda20ab951afe6fc371279480e31d548b55a537f1bf9</code></p>
+  <p class="beta">Test version 0.2.0-beta</p>
+  <p><a class="boton" id="bajar-android" href="https://github.com/jimai929/yappyvoz-site/releases/download/v2026.12.02-beta/YaPago-Android-0.2.0-beta.apk">Download for Android</a></p>
   <ol>
     <li>Tap <strong>Download for Android</strong>. If the browser warns the file may be harmful, choose <strong>Download anyway</strong>.</li>
     <li>Open the downloaded file (at the bottom of the browser, or in the <em>Downloads</em> folder).</li>
@@ -64,16 +120,15 @@
     <li><strong>Honor / Huawei</strong>: Settings → Apps → <strong>App launch</strong>. Find <strong>Ya Pagó</strong>, turn off «Manage automatically» and leave the three options on (Auto-launch, Secondary launch, Run in background). <strong>Do the same for the Yappy app.</strong> Otherwise the phone freezes them with the screen off and payments are not announced.</li>
     <li>Battery: set Ya Pagó to <strong>Unrestricted</strong> (the guide opens that setting) and Yappy too: Settings → Apps → Yappy → Battery → <strong>Unrestricted</strong>.</li>
   </ol>
-
-  <h2 id="windows">Windows (computer)</h2>
-  <p><span class="pronto">Coming soon</span></p>
-  <p>The Windows version will be available soon.</p>
-
-  <h2>Activation</h2>
+  <h3>Activation on Android</h3>
   <p>Ya Pagó needs an <strong>activation code</strong>. In the guide (or Settings → Activation) tap <strong>Buy on WhatsApp</strong> («Comprar por WhatsApp» in Spanish), or write to us on WhatsApp at <strong>6004-0750</strong>, to ask for a <strong>free 3-day trial</strong> or to buy the licence: <strong>$28 a year per phone</strong>. We send you a link; tap it on the phone and Ya Pagó is activated.</p>
 
-  <h2>Check the download (optional)</h2>
-  <p>On a computer, the file's SHA-256 must equal the one above: on Windows, PowerShell <code>Get-FileHash file</code>; on macOS, <code>shasum -a 256 file</code>.</p>
+  <h2 id="tecnica">Technical information</h2>
+  <p class="datos"><strong>Windows</strong> · File <code>YaPago-Setup-0.2.2-beta.exe</code> · Version 0.2.2-beta · Size 30.6 MB (32,136,037 bytes) · not code-signed<br>
+    SHA-256: <code>521976d93763063a61c78c0a73a22134eef62a2f1f90ffc6676a93e48502c5de</code></p>
+  <p class="datos"><strong>Android</strong> · File <code>YaPago-Android-0.2.0-beta.apk</code> · Version 0.2.0-beta · Size 3.5 MB (3,667,008 bytes)<br>
+    SHA-256: <code>dd3dd72dddb455075798cda20ab951afe6fc371279480e31d548b55a537f1bf9</code></p>
+  <p class="datos">Check the download (optional): On a computer, the file's SHA-256 must equal the one in this section: on Windows, PowerShell <code>Get-FileHash file</code>; on macOS, <code>shasum -a 256 file</code>.</p>
 
   <div class="aviso">Ya Pagó is an independent project. <strong>It is not affiliated with Yappy or Banco General.</strong></div>
   <footer>© 2026 Ya Pagó · <a href="../../">Home</a> · <a href="../../privacidad/en/">Privacy policy</a></footer>

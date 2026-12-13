@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>下载 Ya Pagó</title>
-  <meta name="description" content="Ya Pagó 安卓版的下载与安装步骤。">
+  <meta name="description" content="下载 Ya Pagó（Windows 或安卓）：把通过 Yappy 收到的付款用语音播报出来。3 天免费试用，无需注册，无需信用卡。">
   <link rel="alternate" hreflang="es" href="https://voz.gestorpro.us/descargar/">
   <link rel="alternate" hreflang="zh" href="https://voz.gestorpro.us/descargar/zh/">
   <link rel="alternate" hreflang="en" href="https://voz.gestorpro.us/descargar/en/">
@@ -14,12 +14,19 @@
     main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
     h1 { font-size: 2rem; margin: 0 0 8px; }
     h2 { font-size: 1.35rem; margin: 40px 0 8px; }
+    h3 { font-size: 1.1rem; margin: 24px 0 6px; }
+    .ir { margin: 0 0 8px; }
     .idiomas { margin: 0 0 20px; font-size: 0.95rem; }
     .sub { color: #555; font-size: 1.1rem; margin: 0 0 24px; }
     .boton { display: inline-block; background: #1f7a5c; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; padding: 14px 28px; border-radius: 28px; margin: 8px 0; }
     .datos { color: #555; font-size: 0.9rem; margin: 4px 0 16px; }
     .datos code { word-break: break-all; }
     ol { padding-left: 22px; } ol > li { margin: 10px 0; }
+    ul { padding-left: 22px; } ul > li { margin: 8px 0; }
+    .puntos { list-style: none; padding: 0; margin: 12px 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+    .puntos > li { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px 14px; margin: 0; }
+    .sinfirma { margin: 16px 0; }
+    code { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; }
     details { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
     summary { font-weight: 700; cursor: pointer; }
     .qr { display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
@@ -43,12 +50,61 @@
 <main>
   <p class="idiomas"><a href="https://voz.gestorpro.us/descargar/" lang="es" hreflang="es">Español</a> · <strong>中文</strong> · <a href="https://voz.gestorpro.us/descargar/en/" lang="en" hreflang="en">English</a></p>
   <h1>下载 Ya Pagó</h1>
-  <p class="beta">测试版 0.2.0-beta</p>
-  <p class="sub">Ya Pagó 会把通过 Yappy 收到的付款大声播报出来。几分钟就能自己装好，打开后有向导一步一步带着做。</p>
+  <p class="sub">Ya Pagó 会自动把通过 Yappy 收到的付款大声播报出来。几分钟就能自己装好，打开后有向导一步一步带着做。</p>
+  <p class="ir"><a href="#windows">Windows（电脑）</a> · <a href="#android">安卓（手机）</a></p>
+
+  <h2 id="windows">Windows（电脑）</h2>
+  <p class="beta">Beta 测试版 0.2.2-beta · 无代码签名</p>
+  <p><a class="boton" id="bajar-windows" href="https://github.com/jimai929/yappyvoz-site/releases/download/windows-0.2.2-beta/YaPago-Setup-0.2.2-beta.exe">免费下载 Windows 版</a></p>
+  <ul class="puntos">
+    <li><strong>3 天免费试用。</strong>第一次打开程序时自动开始（每台电脑一次）。</li>
+    <li><strong>每台设备每年 $28。</strong>觉得好用，再在程序里通过 WhatsApp 购买年度授权。</li>
+    <li><strong>Yappy 到账自动语音播报。</strong>收到付款时，电脑音箱会把金额大声念出来。</li>
+    <li><strong>无需注册，无需信用卡。</strong>不用创建任何账号：只需以只读权限连接您已经用来接收 Yappy 通知的 Gmail。</li>
+  </ul>
+  <div class="aviso sinfirma"><strong>Beta 测试版，尚未代码签名。</strong>这个安装包还没有代码签名，所以 Windows 在下载或打开它时可能弹出警告，个别电脑可能直接拦截。<strong>请不要关闭 Windows 的任何防护</strong>（SmartScreen、杀毒软件、智能应用控制）：如果 Windows 不让安装，请停下来并联系我们。</div>
+  <details>
+    <summary>需要准备什么、怎么安装</summary>
+    <ul>
+      <li>一台 64 位 Windows 10（22H2）或 Windows 11 电脑，带音箱或喇叭。</li>
+      <li>能上网。</li>
+      <li>Yappy 给您店里发收款通知的那个 Gmail 账号。</li>
+      <li>想听到收款播报的时候，电脑要开着，并且已经登录 Windows。</li>
+    </ul>
+    <ol>
+      <li>点<strong>免费下载 Windows 版</strong>：文件 <code>YaPago-Setup-0.2.2-beta.exe</code> 会保存在<em>下载</em>文件夹。</li>
+      <li>如果浏览器提示这个文件“不常下载”，请选择保留（<strong>保留</strong>；在 Edge 里是：“…” → <strong>保留</strong> → <strong>显示更多</strong> → <strong>仍然保留</strong>）。</li>
+      <li>打开这个文件。<strong>安装不需要管理员密码</strong>；如果 Windows 要求输入，请取消并联系我们。</li>
+      <li>如果出现“Windows 已保护你的电脑”（这是 Microsoft Defender SmartScreen，下载人数还不多的新程序都会出现）：点<strong>更多信息</strong>，确认文件名是 <code>YaPago-Setup-0.2.2-beta.exe</code>，再点<strong>仍要运行</strong>。</li>
+      <li>安装完成后会自动打开 Ya Pagó 向导。<strong>3 天免费试用</strong>自动开始（每台电脑一次）。按步骤完成：语音、连接 Gmail（只读权限）、开机自动运行。</li>
+      <li>连接 Gmail 时，Google 可能提示“Google 尚未验证此应用”：点<strong>高级</strong>后继续。程序只申请<strong>查看</strong>邮件这一项权限（只读）；如果要求别的权限，请取消并联系我们。</li>
+      <li>试用结束后想继续使用，在程序里点<strong>用 WhatsApp 购买</strong>：授权<strong>每台设备每年 $28</strong>。我们会发给您一个链接（或一段激活码），在这台电脑上激活 Ya Pagó。</li>
+    </ol>
+  </details>
+  <details>
+    <summary>如果 Windows 不让安装或不让打开 Ya Pagó</summary>
+    <ul>
+      <li><strong>智能应用控制</strong>（Smart App Control，部分 Windows 11 电脑开启）：窗口提示已阻止这个文件，而且没有继续的按钮。安装时可能出现，装好以后打开 Ya Pagó 时也可能出现。<strong>请不要关闭它</strong>：它在保护您的电脑，而且关闭后可能要重装 Windows 才能再开启。请把提示拍照发给我们。</li>
+      <li><strong>杀毒软件</strong>：不要关闭，也不要自行添加例外。请把提示拍照发给我们。</li>
+    </ul>
+    <p>WhatsApp 联系我们：<strong>6004-0750</strong>。</p>
+  </details>
+  <details>
+    <summary>Windows 版会发送哪些数据</summary>
+    <ul>
+      <li>Ya Pagó 直接从您的 Gmail（Google）读取收款通知，只有只读权限。收款记录只保存在您自己的电脑上；邮件和收款都不会发送到其它任何服务器。</li>
+      <li><strong>免费试用：</strong>没有激活码就打开时，Ya Pagó 会向我们的试用服务器（托管在 Cloudflare）申请试用。只发送<strong>本机的设备码</strong>（激活时程序显示的那一串：根据设备算出来的编号，不含您的姓名、邮箱和收款）、平台（Windows）和程序版本。服务器保存设备码、试用开始日期和平台，用来保证每台设备只试用一次；数据库里不保存您的 IP 地址。为防止滥用，Cloudflare 会以一分钟为周期，按 IP 地址统计请求次数。此外，每次请求服务器都会在 Cloudflare 的日志服务里写一行技术日志。我们的服务器在这一行里最多只写平台、结果和设备码的最后 4 位；Cloudflare 可能会附加它自己的请求技术信息，并按该服务的条款保存这一行。</li>
+      <li><strong>更新：</strong>Ya Pagó 会不时访问本网站查看有没有新版本，有的话从 GitHub 下载。只发送程序的名称和版本。</li>
+      <li><strong>日期：</strong>为了不依赖电脑自己的时钟来确认日期，Ya Pagó 最多每小时向 Google 的一台服务器查询一次时间。这个请求不带您的任何数据。</li>
+      <li><strong>WhatsApp：</strong>“帮助”按钮和“购买或续费”按钮会打开 WhatsApp，并带上一条写好的消息。按钮不同，消息里可能有：本机的设备码、安装步骤或您求助的原因，以及程序版本和 Windows 版本。点按钮时会打开一个带着这条消息的 WhatsApp 网址（<code>wa.me</code>）：即使您之后没有发送消息，这个网址也已经到达 WhatsApp。发不发给我们由您决定。</li>
+      <li>和任何网络连接一样，这些服务（Google、Cloudflare、GitHub 和 WhatsApp）能看到您连接时的 IP 地址。本页面和安装包都由 GitHub 提供。</li>
+      <li>免费试用、更新、查询日期和 WhatsApp 按钮这几项，已发布的<a href="../../privacidad/zh/">隐私政策</a>里还没有写：这个版本实际怎么做，以本节的说明为准。</li>
+    </ul>
+  </details>
 
   <h2 id="android">安卓（手机）</h2>
-  <a class="boton" href="https://github.com/jimai929/yappyvoz-site/releases/download/v2026.12.02-beta/YaPago-Android-0.2.0-beta.apk">下载安卓版</a>
-  <p class="datos">版本 0.2.0-beta · 大小 3.5 MB<br>SHA-256: <code>dd3dd72dddb455075798cda20ab951afe6fc371279480e31d548b55a537f1bf9</code></p>
+  <p class="beta">测试版 0.2.0-beta</p>
+  <p><a class="boton" id="bajar-android" href="https://github.com/jimai929/yappyvoz-site/releases/download/v2026.12.02-beta/YaPago-Android-0.2.0-beta.apk">下载安卓版</a></p>
   <ol>
     <li>点<strong>下载安卓版</strong>。浏览器如果提示文件可能有害，选<strong>仍然下载</strong>。</li>
     <li>打开下载好的文件（浏览器底部，或“下载”文件夹里）。</li>
@@ -64,16 +120,15 @@
     <li><strong>荣耀 / 华为</strong>：设置 → 应用 → <strong>应用启动管理</strong>。找到 <strong>Ya Pagó</strong>，关掉「自动管理」，把弹出的三个开关（允许自启动、允许关联启动、允许后台活动）全部打开。<strong>对 Yappy 应用也做一样的设置。</strong>否则熄屏后手机会冻结它们，收款就不响。</li>
     <li>电池：把 Ya Pagó 设为<strong>不受限制</strong>（向导会打开这个设置），Yappy 也一样：设置 → 应用 → Yappy → 电池 → <strong>不受限制</strong>。</li>
   </ol>
-
-  <h2 id="windows">Windows（电脑）</h2>
-  <p><span class="pronto">即将推出</span></p>
-  <p>Windows 版很快就会提供。</p>
-
-  <h2>激活</h2>
+  <h3>安卓版激活</h3>
   <p>Ya Pagó 需要<strong>激活码</strong>。在向导里（或 设置 → 激活）点 <strong>用 WhatsApp 购买</strong>（西语界面是 «Comprar por WhatsApp»），或者用 WhatsApp 发消息到 <strong>6004-0750</strong>，申请 <strong>3 天免费试用</strong>或购买：<strong>每部手机每年 $28</strong>。我们会回一个链接，在手机上点一下，Ya Pagó 就激活了。</p>
 
-  <h2>核对下载的文件（可选）</h2>
-  <p>在电脑上核对文件的 SHA-256 是否与上面相同：Windows 用 PowerShell 输入 <code>Get-FileHash 文件名</code>；macOS 用 <code>shasum -a 256 文件名</code>。</p>
+  <h2 id="tecnica">技术信息</h2>
+  <p class="datos"><strong>Windows</strong> · 文件 <code>YaPago-Setup-0.2.2-beta.exe</code> · 版本 0.2.2-beta · 大小 30.6 MB (32,136,037 字节) · 无代码签名<br>
+    SHA-256: <code>521976d93763063a61c78c0a73a22134eef62a2f1f90ffc6676a93e48502c5de</code></p>
+  <p class="datos"><strong>Android</strong> · 文件 <code>YaPago-Android-0.2.0-beta.apk</code> · 版本 0.2.0-beta · 大小 3.5 MB (3,667,008 字节)<br>
+    SHA-256: <code>dd3dd72dddb455075798cda20ab951afe6fc371279480e31d548b55a537f1bf9</code></p>
+  <p class="datos">核对下载的文件（可选）: 在电脑上核对文件的 SHA-256 是否与本节列出的相同：Windows 用 PowerShell 输入 <code>Get-FileHash 文件名</code>；macOS 用 <code>shasum -a 256 文件名</code>。</p>
 
   <div class="aviso">Ya Pagó 是独立开发的工具，<strong>与 Yappy 和 Banco General 没有关联。</strong></div>
   <footer>© 2026 Ya Pagó · <a href="../../">首页</a> · <a href="../../privacidad/zh/">隐私政策</a></footer>

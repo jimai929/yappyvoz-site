@@ -12,6 +12,8 @@
     h1 { font-size: 2rem; margin: 0 0 8px; }
     h2 { font-size: 1.25rem; margin: 32px 0 8px; }
     .sub { color: #555; font-size: 1.1rem; margin: 0 0 24px; }
+    .boton { display: inline-block; background: #1f7a5c; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; padding: 14px 28px; border-radius: 28px; margin: 8px 0; }
+    .datos { color: #555; font-size: 0.95rem; margin: 4px 0 16px; }
     .aviso { background: #fff4e5; border-left: 4px solid #e6a23c; padding: 12px 16px; border-radius: 4px; margin: 24px 0; }
     ul { padding-left: 22px; }
     footer { margin-top: 48px; color: #666; font-size: 0.9rem; border-top: 1px solid #ddd; padding-top: 16px; }
@@ -31,14 +33,21 @@
       (<code>notificaciones@yappy.com.pa</code>) de la cuenta de Gmail que autorizas y anuncia el monto por los parlantes de la computadora.</li>
   </ul>
 
-  <p><a href="descargar/"><strong>Descargar e instalar</strong></a> (<a href="descargar/zh/" lang="zh" hreflang="zh">中文</a> · <a href="descargar/en/" lang="en" hreflang="en">English</a>)</p>
+  <p><a class="boton" id="bajar-windows" href="https://github.com/jimai929/yappyvoz-site/releases/download/windows-0.2.2-beta/YaPago-Setup-0.2.2-beta.exe">Descargar gratis para Windows</a></p>
+  <p class="datos"><strong>Ya Pagó</strong> (antes YappyVoz) para Windows, <strong>versión Beta 0.2.2-beta</strong>: prueba gratis de 3 días, $28 al año por equipo,
+    sin registro y sin tarjeta de crédito. El instalador todavía no lleva firma digital:
+    <a href="descargar/#windows">instrucciones y aviso de seguridad</a>
+    (<a href="descargar/zh/#windows" lang="zh" hreflang="zh">中文</a> · <a href="descargar/en/#windows" lang="en" hreflang="en">English</a>).</p>
+  <p><a href="descargar/#android"><strong>Descargar para Android</strong></a> (<a href="descargar/zh/#android" lang="zh" hreflang="zh">中文</a> · <a href="descargar/en/#android" lang="en" hreflang="en">English</a>)</p>
 
   <h2>Qué hace y qué no hace</h2>
   <ul>
     <li>Anuncia el <strong>monto</strong> recibido y guarda, solo en tu equipo, un registro de los pagos recibidos
       (fecha, monto, nombre abreviado, confirmación) que puedes consultar y exportar. No mueve dinero ni accede a tu cuenta bancaria.</li>
     <li>Comprueba que cada correo o notificación venga realmente del remitente oficial antes de anunciarlo.</li>
-    <li>No envía, borra ni modifica correos. No comparte datos con nadie.</li>
+    <li>No envía, borra ni modifica correos. Ni los correos ni los pagos se envían a ningún servidor. La versión de Windows
+      sí envía a nuestro servidor de pruebas el código del equipo, para la prueba gratis, y consulta este sitio para buscar
+      actualizaciones: <a href="descargar/#windows">qué datos envía</a>.</li>
   </ul>
 
   <div class="aviso">
@@ -48,7 +57,8 @@
 
   <h2>Privacidad</h2>
   <p>Lee la <a href="privacidad/">política de privacidad</a> para saber exactamente qué datos usa la herramienta y cómo revocar el acceso
-    (también en <a href="privacidad/zh/" lang="zh" hreflang="zh">中文</a> y en <a href="privacidad/en/" lang="en" hreflang="en">English</a>).</p>
+    (también en <a href="privacidad/zh/" lang="zh" hreflang="zh">中文</a> y en <a href="privacidad/en/" lang="en" hreflang="en">English</a>).
+    Para la versión Beta de Windows, mira también <a href="descargar/#windows">qué datos envía</a>: la política todavía no lo recoge.</p>
 
   <h2>Contacto</h2>
   <p>Escríbenos a <a href="mailto:jimaisolutions@gmail.com">jimaisolutions@gmail.com</a>.</p>

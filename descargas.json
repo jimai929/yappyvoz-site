@@ -7,6 +7,10 @@
     "url": "https://github.com/jimai929/yappyvoz-site/releases/download/v2026.12.02-beta/YaPago-Android-0.2.0-beta.apk"
   },
   "windows": {
-    "proximamente": true
+    "archivo": "YaPago-Setup-0.2.2-beta.exe",
+    "version": "0.2.2-beta",
+    "bytes": 32136037,
+    "sha256": "521976D93763063A61C78C0A73A22134EEF62A2F1F90FFC6676A93E48502C5DE",
+    "url": "https://github.com/jimai929/yappyvoz-site/releases/download/windows-0.2.2-beta/YaPago-Setup-0.2.2-beta.exe"
   }
 }

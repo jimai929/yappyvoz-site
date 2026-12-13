@@ -1,2 +1,0 @@
-# El instalador cifrado de beta/windows/ es binario: git no debe tocar sus finales de línea
-*.bin binary

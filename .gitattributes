@@ -1,0 +1,2 @@
+# Los instaladores son binarios: git no les cambia ni un byte (core.autocrlf no los toca)
+*.exe binary

@@ -1,8 +1,11 @@
 """
 Genera descargar/index.html (es), descargar/zh/ y descargar/en/ a partir de descargas.json.
 Ya Pagó, versión de prueba: Android (desde 2026-12-02) y Windows (desde 2026-12-13, Beta sin firma de código).
-Los instaladores están en GitHub Releases; las páginas solo llevan el enlace, el tamaño y el SHA-256 (abajo, en
-«Información técnica»). Sin "url" en la entrada de Windows de descargas.json, Windows sale como «Próximamente».
+Las páginas llevan el enlace, el tamaño y el SHA-256 (abajo, en «Información técnica»). El APK de Android está en
+GitHub Releases ("url"). El instalador de Windows se sirve desde este mismo sitio: con "local" en su entrada de
+descargas.json (una ruta de este repositorio, descargas/windows/…), el botón baja ese archivo sin pasar por github.com;
+"url" es su copia de respaldo en GitHub Releases y, sin "local", el botón lleva a ella. Solución provisional de la
+fase Beta (2026-12-13). Sin "url" en la entrada de Windows, Windows sale como «Próximamente».
 
   python tools/generar_descargar.py            escribe las tres páginas
   python tools/generar_descargar.py --comprobar  no escribe: falla si alguna página no coincide con descargas.json
@@ -291,6 +294,11 @@ def con_miles(n: int, separador: str) -> str:
     return f"{n:,}".replace(",", separador)
 
 
+def enlace(d: dict) -> str:
+    """Adónde lleva el botón: al archivo de este mismo sitio ("local") o, si no lo hay, a "url"."""
+    return "/" + d["local"] if d.get("local") else d["url"]
+
+
 def datos(t: dict, nombre: str, d: dict, extra: str = "") -> str:
     return (f'<p class="datos"><strong>{nombre}</strong> · {t["archivo"]} <code>{html.escape(d["archivo"])}</code> · '
             f'{t["version"]} {html.escape(d["version"])} · {t["tamano"]} {mb(d["bytes"])} '
@@ -317,7 +325,7 @@ def windows(t: dict, w: dict, privacidad: str) -> str:
     puntos = "\n".join(f"    <li>{p}</li>" for p in t["puntos"])
     return f"""  <h2 id="windows">{t["windows"]}</h2>
   <p class="beta">{t["beta_w"].format(version=html.escape(w["version"]))}</p>
-  <p><a class="boton" id="bajar-windows" href="{w["url"]}">{t["bajar_exe"]}</a></p>
+  <p><a class="boton" id="bajar-windows" href="{enlace(w)}"{" download" if w.get("local") else ""}>{t["bajar_exe"]}</a></p>
   <ul class="puntos">
 {puntos}
   </ul>

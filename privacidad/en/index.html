@@ -27,12 +27,12 @@
 <main>
   <p class="idiomas"><a href="../" lang="es" hreflang="es">Español</a> · <a href="../zh/" lang="zh" hreflang="zh">中文</a> · <strong>English</strong></p>
   <h1>Privacy policy — Ya Pagó</h1>
-  <p class="fecha">Last updated: November 10, 2026</p>
+  <p class="fecha">Last updated: December 6, 2026</p>
 
   <p>Ya Pagó is an internal-use tool that reads, with read-only permission, the Yappy notification emails
     (<code>notificaciones@yappy.com.pa</code>) in the authorized Gmail account, in order to announce the received amount by voice and
     keep a record of the payments received. Received payments are stored only on this device (date, amount, abbreviated name,
-    confirmation); they are not sent to any server. It does not access other messages, does not share data with third parties and
+    confirmation); they are not sent to any server. It does not access other messages, does not sell or hand over your data to third parties and
     is not affiliated with Yappy or Banco General. Access can be revoked at any time from
     <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</p>
 
@@ -47,7 +47,8 @@
 
   <h2>What it stores and where</h2>
   <ul>
-    <li>All processing happens <strong>on your own device or computer</strong>. Ya Pagó has no servers of its own and does not send your data anywhere.</li>
+    <li>All processing of your emails and payments happens <strong>on your own device or computer</strong>. Neither the emails nor the
+      payments are sent to any server.</li>
     <li><strong>Record of received payments:</strong> received payments are stored only on this device (date, amount, abbreviated name,
       confirmation); they are not sent to any server. It lets you look up the payments of the day, week or month and export them to a CSV
       or Excel file that you choose where to save. <strong>The payer's phone number is not stored</strong>, nor is the payment message.</li>
@@ -58,11 +59,72 @@
     <li>It does not store the full text of the emails or notifications.</li>
   </ul>
 
+  <h2>Other internet connections</h2>
+  <ul>
+    <li><strong>3-day free trial:</strong> if your version includes the automatic free trial and you open it without an activation
+      code, it requests a free trial from our trial server
+      (hosted on Cloudflare). The request carries only <strong>this device's code</strong> (the one the program shows when activating: an
+      identifier computed from the device, which does not contain your name, your email or your payments), the platform (Windows or
+      Android) and the program version. The server stores the device code, the date the trial started and the platform, so that each
+      device gets a single trial. It does not receive or store emails, payments or the Google account, and it does not store your IP
+      address in its database. To prevent abuse, Cloudflare counts the requests coming from each IP address in one-minute periods.
+      For each request the server also writes one technical line to Cloudflare's logging service. In that line our server puts at most
+      the platform, the result and the last 4 characters of the device code; Cloudflare may add its own technical data about the
+      request and keeps the line under the terms of that service.</li>
+    <li><strong>Updates:</strong> if your version includes automatic updates, it checks this site (<code>voz.gestorpro.us</code>) from
+      time to time to see whether there is a new version and, if there is, downloads it from GitHub. These requests carry none of your
+      data: only the program's name and version.</li>
+    <li><strong>Date:</strong> the Windows version asks a Google server for the time, at most once an hour, to check the date without
+      relying on the device's clock. That request carries none of your data.</li>
+    <li><strong>WhatsApp:</strong> the help button, the purchase or renewal button and, on Android, the report-to-support button open
+      WhatsApp with a message already written. Depending on the button, that message may carry this device's code, the installation
+      step or the reason you are asking for help, the program version and the system version (on Android, also the phone's brand and
+      model) and, if you are reporting Yappy notices that could not be read, how many there were. Using them opens a WhatsApp address
+      (<code>wa.me</code>) that carries that message: that address reaches WhatsApp even if you do not send the message afterwards.
+      Whether to send it to us is up to you.</li>
+    <li>As with any internet connection, those services (Google, Cloudflare, GitHub and WhatsApp) see the IP address you connect from.</li>
+  </ul>
+
+  <h2>Purchase and activation</h2>
+  <ul>
+    <li><strong>Purchase over WhatsApp:</strong> the license is bought by talking to us on WhatsApp. From that conversation we have
+      your WhatsApp number, your profile name and whatever you write or send us (for example, your device's code or a photo of the
+      screen). The conversation stays in the seller's WhatsApp account and is used to sell you the license and give you support.
+      You pay the seller for the license through Yappy, outside the program: the seller sees that payment in their own Yappy app, with
+      the details Yappy shows to whoever receives a payment (for example, your name and the amount), and uses it to check the payment.
+      Ya Pagó does not process payments or store card or bank account details.</li>
+    <li><strong>Record of issued codes:</strong> for each activation code we issue we note the date and time, the device code, the
+      expiry date, the platform (Windows or Android), whether it was a change of device (and the previous device's code), a short note
+      if there is one (for example, the type of license and who it is for) and the activation code itself. It is used to renew the
+      license, move it to another device and check which codes a device has already been issued. The tool used to issue the codes
+      also notes, in its own technical log, the date and time, the device code (and, in a change, the previous device's), the platform
+      and the expiry date of each issue, and the device codes that are looked up. Both records are kept in files on the seller's
+      computer; they are not on this site or on the trial server.</li>
+    <li><strong>Activation link:</strong> the activation code reaches you over WhatsApp, usually inside a link to this site
+      (<code>voz.gestorpro.us/activar</code>). When you open it, the full address, including the activation code, reaches the server
+      that hosts this site (GitHub), like that of any page you visit. The page does not send it anywhere else: it puts it in the
+      button that opens the installed program, and it is the program that checks it on your device, without contacting any server.
+      The activation code contains your device's code and the expiry date, and only works on that device.</li>
+  </ul>
+
+  <h2>Third-party services</h2>
+  <p>Ya Pagó does not sell or hand over your data to third parties, or use it for advertising. To work, it relies on these services,
+    which handle what they receive under their own privacy policies:</p>
+  <ul>
+    <li><strong>Google:</strong> Gmail (the program reads your Yappy emails directly from Google, with your permission; they do not
+      pass through any server of ours), the access authorization and, on Windows, the time check.</li>
+    <li><strong>Cloudflare:</strong> hosts the trial server; it receives the free-trial request described above.</li>
+    <li><strong>GitHub:</strong> hosts this site and the download and update files; it receives the visits to these pages (including
+      the activation link), the update checks and the downloads.</li>
+    <li><strong>WhatsApp (Meta):</strong> it receives the address that the WhatsApp buttons open, with its pre-written message, and
+      the purchase and support conversations.</li>
+  </ul>
+
   <h2>What it does not do</h2>
   <ul>
     <li>It does not send, delete, move or modify emails.</li>
     <li>It does not read emails from other senders or other folders.</li>
-    <li>It does not share, sell or transfer data to third parties, or use it for advertising.</li>
+    <li>It does not sell or hand over your data to third parties, or use it for advertising.</li>
     <li>It does not move money or access bank accounts.</li>
   </ul>
 
@@ -78,6 +140,18 @@
     <li>Remove the Gmail permission at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> (entry “Ya Pagó” or “YappyVoz”).</li>
     <li>Uninstall the app (Android) or the program (Windows); uninstalling removes the credential, the record of payments and the local logs.
       Any CSV or Excel files you exported are yours and stay where you saved them.</li>
+    <li><strong>Trial server:</strong> the device code stored by the trial server is not deleted when you uninstall. If you ask us,
+      we delete it from the server's database.</li>
+    <li><strong>Purchase and activation:</strong> if you ask us, we delete our copy of the WhatsApp conversation and your device's
+      entries in the record of issued codes and in the issuing tool's technical log. Bear in mind that, without those entries, we will
+      no longer be able to move your license to another device.</li>
+    <li><strong>How to ask:</strong> write to the contact email with your device's code and, if you want us to delete the WhatsApp
+      conversation, the number you wrote to us from; that is what lets us find your data. Tell us what you want deleted and we will
+      reply telling you what has been deleted.</li>
+    <li><strong>What is out of reach:</strong> we cannot delete what is on your device (it is deleted when you uninstall), your own
+      copy of the WhatsApp conversation, the record of the payment in Yappy or at the bank, or what Google, Cloudflare, GitHub or
+      WhatsApp keep in their own systems. The technical lines of the trial server are not deleted on request either (our server does not
+      write the full device code in them, only its last 4 characters).</li>
   </ul>
 
   <div class="aviso">
